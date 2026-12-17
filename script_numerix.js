@@ -1,0 +1,680 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const TABULEIROS = {
+        classico: {
+            nome: "Clássico (13×13)",
+            grade: [
+                [null, null, null, null, null, null, "X", null, null, null, null, null, null],
+                [null, "X", "X", null, null, null, "X", "X", "X", null, null, null, null],
+                [null, null, null, null, null, null, null, null, "X", null, null, null, null],
+                [null, null, null, null, null, null, "X", null, null, null, null, null, null],
+                ["X", null, null, null, null, null, "X", null, null, null, null, "X", null],
+                ["X", null, "X", "X", null, null, null, null, null, null, null, null, null],
+                [null, null, null, null, "X", "X", null, "X", "X", null, null, null, null],
+                [null, null, null, null, null, null, null, null, null, "X", "X", null, "X"],
+                [null, "X", null, null, null, null, "X", null, null, null, null, null, "X"],
+                [null, null, null, null, null, null, "X", null, null, null, null, null, null],
+                [null, null, null, null, "X", null, null, null, null, null, null, null, null],
+                [null, null, null, null, "X", "X", "X", null, null, null, "X", "X", null],
+                [null, null, null, null, null, null, "X", null, null, null, null, null, null]
+            ]
+        },
+
+        compacto: {
+            nome: "Compacto (9×9)",
+            grade: [
+                [null, null, null, "X", null, null, null, null, null],
+                [null, null, null, "X", null, null, "X", null, null],
+                [null, null, null, null, null, null, "X", null, null],
+                ["X", "X", null, null, "X", null, null, null, null],
+                [null, null, null, null, "X", null, null, null, null],
+                [null, null, null, null, "X", null, null, "X", "X"],
+                [null, null, "X", null, null, null, null, null, null],
+                [null, null, "X", null, null, "X", null, null, null],
+                [null, null, null, null, null, "X", null, null, null]
+            ]
+        },
+
+        ampulheta: {
+            nome: "Ampulheta (11×11)",
+            grade: [
+                [null, null, null, null, null, "X", null, null, null, null, null],
+                [null, null, null, null, null, "X", null, null, null, null, null],
+                ["X", null, null, null, null, null, null, null, null, null, "X"],
+                ["X", "X", null, null, null, "X", null, null, null, "X", "X"],
+                ["X", "X", null, null, null, "X", null, null, null, "X", "X"],
+                ["X", "X", null, null, null, null, null, null, null, "X", "X"],
+                ["X", "X", null, null, null, "X", null, null, null, "X", "X"],
+                ["X", "X", null, null, null, "X", null, null, null, "X", "X"],
+                ["X", null, null, null, null, null, null, null, null, null, "X"],
+                [null, null, null, null, null, "X", null, null, null, null, null],
+                [null, null, null, null, null, "X", null, null, null, null, null]
+            ]
+        },
+
+        fortaleza: {
+            nome: "Fortaleza (15×15)",
+            grade: [
+                [null, null, null, null, "X", null, null, null, null, null, "X", null, null, null, null],
+                [null, null, null, null, "X", null, null, null, null, null, "X", null, null, null, null],
+                [null, null, "X", "X", "X", null, null, "X", null, null, "X", "X", "X", null, null],
+                [null, null, "X", null, null, null, null, "X", null, null, null, null, "X", null, null],
+                [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+                ["X", "X", null, null, "X", "X", null, null, null, "X", "X", null, null, "X", "X"],
+                [null, null, null, null, "X", "X", null, null, null, "X", "X", null, null, null, null],
+                [null, null, "X", "X", null, null, null, "X", null, null, null, "X", "X", null, null],
+                [null, null, null, null, "X", "X", null, null, null, "X", "X", null, null, null, null],
+                ["X", "X", null, null, "X", "X", null, null, null, "X", "X", null, null, "X", "X"],
+                [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+                [null, null, "X", null, null, null, null, "X", null, null, null, null, "X", null, null],
+                [null, null, "X", "X", "X", null, null, "X", null, null, "X", "X", "X", null, null],
+                [null, null, null, null, "X", null, null, null, null, null, "X", null, null, null, null],
+                [null, null, null, null, "X", null, null, null, null, null, "X", null, null, null, null]
+            ]
+        },
+
+        grade4x4: {
+    nome: "Mini Grade (4×4)",
+    grade: [
+        [null, null, null, null],
+        [null, null, null, null],
+        [null, null, null, null],
+        [null, null, null, null]
+    ]
+},
+
+cruz: {
+    nome: "Cruz (7×7)",
+    grade: [
+        ["X", "X", null, null, null, "X", "X"],
+        ["X", "X", null, null, null, "X", "X"],
+        [null, null, null, null, null, null, null],
+        [null, null, null, null, null, null, null],
+        [null, null, null, null, null, null, null],
+        ["X", "X", null, null, null, "X", "X"],
+        ["X", "X", null, null, null, "X", "X"]
+    ]
+},
+
+escada: {
+    nome: "Escada (8×8)",
+    grade: [
+        [null, null, null, null, "X", "X", "X", "X"],
+        [null, null, null, null, "X", "X", "X", "X"],
+        ["X", "X", null, null, null, null, "X", "X"],
+        ["X", "X", null, null, null, null, "X", "X"],
+        ["X", "X", "X", "X", null, null, null, null],
+        ["X", "X", "X", "X", null, null, null, null],
+        [null, null, "X", "X", "X", "X", null, null],
+        [null, null, "X", "X", "X", "X", null, null]
+    ]
+},
+
+labirinto: {
+    nome: "Labirinto (10×10)",
+    grade: [
+        [null, null, null, "X", null, null, null, "X", null, null],
+        [null, null, null, "X", null, null, null, "X", null, null],
+        ["X", "X", null, null, null, "X", null, null, null, "X"],
+        [null, null, null, "X", null, "X", "X", null, null, null],
+        [null, null, null, "X", null, null, null, null, "X", "X"],
+        ["X", "X", null, null, null, null, "X", null, null, null],
+        [null, null, null, "X", "X", null, "X", null, null, null],
+        [null, null, "X", null, null, null, null, null, "X", "X"],
+        [null, null, "X", null, null, "X", null, null, null, null],
+        ["X", "X", null, null, null, "X", null, null, null, null]
+    ]
+},
+
+diamante: {
+    nome: "Diamante Vazado (12×12)",
+    grade: [
+        ["X", "X", "X", null, null, null, null, null, null, "X", "X", "X"],
+        ["X", "X", null, null, null, null, null, null, null, null, "X", "X"],
+        ["X", null, null, null, null, "X", "X", null, null, null, null, "X"],
+        [null, null, null, null, "X", "X", "X", "X", null, null, null, null],
+        [null, null, null, "X", null, null, null, null, "X", null, null, null],
+        [null, null, "X", "X", null, null, null, null, "X", "X", null, null],
+        [null, null, "X", "X", null, null, null, null, "X", "X", null, null],
+        [null, null, null, "X", null, null, null, null, "X", null, null, null],
+        [null, null, null, null, "X", "X", "X", "X", null, null, null, null],
+        ["X", null, null, null, null, "X", "X", null, null, null, null, "X"],
+        ["X", "X", null, null, null, null, null, null, null, null, "X", "X"],
+        ["X", "X", "X", null, null, null, null, null, null, "X", "X", "X"]
+    ]
+},
+
+catedral: {
+    nome: "Catedral (14×14)",
+    grade: [
+        [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
+        [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
+        [null, null, "X", "X", null, null, "X", "X", null, null, "X", "X", null, null],
+        ["X", "X", null, null, null, null, "X", "X", null, null, null, null, "X", "X"],
+        [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
+        [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
+        [null, null, "X", "X", null, null, null, null, null, null, "X", "X", null, null],
+        [null, null, "X", "X", null, null, null, null, null, null, "X", "X", null, null],
+        [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
+        [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
+        ["X", "X", null, null, null, null, "X", "X", null, null, null, null, "X", "X"],
+        [null, null, "X", "X", null, null, "X", "X", null, null, "X", "X", null, null],
+        [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
+        [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null]
+    ]
+}
+
+    };
+
+    const tabuleiroEl = document.getElementById("tabuleiro");
+    const seletorTabuleiro = document.getElementById("seletor-tabuleiro");
+    const setaSentido = document.getElementById("seta-sentido");
+    const darkModeBtn = document.getElementById("dark-mode-btn");
+    const modalVitoria = document.getElementById("modal-vitoria");
+    const textoVitoria = document.getElementById("texto-vitoria");
+    const btnJogarNovamente = document.getElementById("btn-jogar-novamente");
+    const btnTabuleiroAleatorio = document.getElementById("sorteia-tabuleiro-btn");
+
+    let tabuleiroOriginal = [];
+    let tabuleiroJogo = [];
+    let numeros = {};
+    let listaCamposDireita = [];
+    let listaCamposBaixo = [];
+    let ultimoCampoFocado = null;
+
+    function clonarGrade(grade) {
+        return grade.map(linha => [...linha]);
+    }
+
+    function definirSentido(novoSentido) {
+    if (!setaSentido || setaSentido.value === novoSentido) return;
+
+    if (novoSentido === "baixo") {
+        setaSentido.value = "baixo";
+        setaSentido.innerHTML = `<i class="fa-solid fa-down-long"></i>`;
+    } else {
+        setaSentido.value = "direita";
+        setaSentido.innerHTML = `<i class="fa-solid fa-right-long"></i>`;
+    }
+}
+
+function obterSequenciasDaCelula(linha, coluna) {
+    const todasSeq = Object.values(numeros);
+    let seqLinha = null;
+    let seqColuna = null;
+
+    for (const seq of todasSeq) {
+        if (seq.sent === "linha" && seq.eixo === linha && seq.index.includes(coluna)) {
+            seqLinha = seq;
+        } else if (seq.sent === "coluna" && seq.eixo === coluna && seq.index.includes(linha)) {
+            seqColuna = seq;
+        }
+    }
+
+    return { seqLinha, seqColuna };
+}
+
+    function obterElementosSequencia(seq) {
+        if (!seq) return [];
+        return seq.index.map((ind) => {
+            if (seq.sent === "linha") {
+                return document.getElementById(`c-${seq.eixo}-${ind}`);
+            }
+            return document.getElementById(`c-${ind}-${seq.eixo}`);
+        }).filter(Boolean);
+    }
+
+    function encontrarSequenciaDaCelula(linha, coluna, sentidoPreferido) {
+        const todasSeq = Object.values(numeros);
+        let seqPrincipal = null;
+        let seqSecundaria = null;
+
+        for (const seq of todasSeq) {
+            const pertence =
+                (seq.sent === "linha" && seq.eixo === linha && seq.index.includes(coluna)) ||
+                (seq.sent === "coluna" && seq.eixo === coluna && seq.index.includes(linha));
+
+            if (!pertence) continue;
+
+            if (seq.sent === sentidoPreferido) {
+                seqPrincipal = seq;
+            } else {
+                seqSecundaria = seq;
+            }
+        }
+
+        return seqPrincipal || seqSecundaria || null;
+    }
+
+    const indicadorDigitos = document.getElementById("indicador-digitos");
+
+function atualizarDestaqueNumero(campoBase = ultimoCampoFocado) {
+    document.querySelectorAll(".campo.campo-destacado").forEach((el) => {
+        el.classList.remove("campo-destacado");
+    });
+
+    if (!campoBase || !campoBase.classList.contains("campo")) {
+        if (indicadorDigitos) indicadorDigitos.textContent = "—";
+        return;
+    }
+
+    const [linha, coluna] = campoBase.id.split("-").slice(1).map(Number);
+    const { seqLinha, seqColuna } = obterSequenciasDaCelula(linha, coluna);
+
+    // Se existir apenas um sentido para esta célula, adapta a seta automaticamente
+    if (seqLinha && !seqColuna) {
+        definirSentido("direita");
+    } else if (seqColuna && !seqLinha) {
+        definirSentido("baixo");
+    }
+
+    const sentidoAtivo = setaSentido && setaSentido.value === "baixo" ? "coluna" : "linha";
+    const seq = sentidoAtivo === "coluna"
+        ? (seqColuna || seqLinha)
+        : (seqLinha || seqColuna);
+
+    const elementos = obterElementosSequencia(seq);
+    elementos.forEach((el) => {
+        el.classList.add("campo-destacado");
+    });
+
+    if (indicadorDigitos) {
+        if (seq && Array.isArray(seq.index) && seq.index.length > 0) {
+            const qtd = seq.index.length;
+            const rotuloSentido = seq.sent === "coluna" ? "Col" : "Lin";
+            indicadorDigitos.innerHTML = `${qtd}<br>díg.`;
+            indicadorDigitos.title = `${qtd} dígitos (${rotuloSentido})`;
+        } else {
+            indicadorDigitos.textContent = "—";
+            indicadorDigitos.title = "";
+        }
+    }
+}
+
+
+    function sentidoFocus() {
+        if (!setaSentido) return;
+        if (setaSentido.value === "direita") {
+            setaSentido.value = "baixo";
+            setaSentido.innerHTML = `<i class="fa-solid fa-down-long"></i>`;
+        } else {
+            setaSentido.value = "direita";
+            setaSentido.innerHTML = `<i class="fa-solid fa-right-long"></i>`;
+        }
+        atualizarDestaqueNumero();
+    }
+
+    if (setaSentido) {
+        setaSentido.addEventListener("click", sentidoFocus);
+    }
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Q" || event.key === "q") {
+            sentidoFocus();
+        }
+    });
+
+    if (darkModeBtn) {
+        darkModeBtn.addEventListener("click", () => {
+            const estaEscuro = document.body.classList.toggle("dark-mode");
+            darkModeBtn.setAttribute("aria-pressed", String(estaEscuro));
+        });
+    }
+
+    if (btnJogarNovamente) {
+        btnJogarNovamente.addEventListener("click", () => {
+            if (modalVitoria) modalVitoria.classList.add("oculto");
+            const escolhido = seletorTabuleiro ? seletorTabuleiro.value : "classico";
+            iniciarJogo(escolhido);
+        });
+    }
+
+    function verificarVitoria() {
+        const venceu = listaCamposDireita.length > 0 && listaCamposDireita.every(c => c.disabled);
+        if (!venceu) return;
+
+        const chaveAtual = seletorTabuleiro ? seletorTabuleiro.value : "classico";
+        const nomeTabuleiro = TABULEIROS[chaveAtual]?.nome || "Numerix";
+
+        if (textoVitoria) {
+            textoVitoria.textContent = `Você completou o tabuleiro ${nomeTabuleiro} com sucesso!`;
+        }
+        if (modalVitoria) {
+            modalVitoria.classList.remove("oculto");
+        }
+        if (btnJogarNovamente) {
+            btnJogarNovamente.focus();
+        }
+    }
+
+    function registrarNumero(strNum, sent, eixo, indices) {
+        if (strNum.length > 1) {
+            numeros[strNum] = {
+                comp: strNum.length,
+                sent: sent,
+                eixo: eixo,
+                index: indices
+            };
+        }
+    }
+
+    function renderizarListasNumeros() {
+        const listaOpcoes = document.getElementById("numeros");
+        if (!listaOpcoes) return;
+
+        listaOpcoes.innerHTML = "";
+
+        const gruposPorComp = {};
+
+        for (const [chave, valor] of Object.entries(numeros)) {
+            const comp = valor.comp;
+            if (!gruposPorComp[comp]) {
+                gruposPorComp[comp] = [];
+            }
+            gruposPorComp[comp].push(chave);
+        }
+
+        const comprimentosOrdenados = Object.keys(gruposPorComp)
+            .map(Number)
+            .sort((a, b) => b - a);
+
+        comprimentosOrdenados.forEach(comp => {
+            const titulo = document.createElement("h3");
+            titulo.textContent = `${comp} dígitos`;
+
+            const ul = document.createElement("ul");
+
+            const numsOrdenados = gruposPorComp[comp].sort(
+                (a, b) => Number(a) - Number(b)
+            );
+
+            numsOrdenados.forEach(num => {
+                const li = document.createElement("li");
+                li.textContent = `${num}`;
+                li.id = `opc-num-${num}`;
+                ul.appendChild(li);
+            });
+
+            listaOpcoes.appendChild(titulo);
+            listaOpcoes.appendChild(ul);
+        });
+    }
+
+    function focarNaDirecao(linhaAtual, colunaAtual, deltaLinha, deltaColuna) {
+        const totalLinhas = tabuleiroOriginal.length;
+        const totalColunas = tabuleiroOriginal[0].length;
+        let lin = linhaAtual;
+        let col = colunaAtual;
+        const maxPassos = totalLinhas * totalColunas;
+
+        for (let passo = 0; passo < maxPassos; passo++) {
+            lin = (lin + deltaLinha + totalLinhas) % totalLinhas;
+            col = (col + deltaColuna + totalColunas) % totalColunas;
+
+            const alvo = document.getElementById(`c-${lin}-${col}`);
+            if (alvo && alvo.classList.contains("campo") && !alvo.disabled) {
+                alvo.focus();
+                return;
+            }
+        }
+    }
+
+    function iniciarJogo(chaveTabuleiro) {
+        if (modalVitoria) {
+            modalVitoria.classList.add("oculto");
+        }
+
+        const modelo = TABULEIROS[chaveTabuleiro] || TABULEIROS.classico;
+
+        tabuleiroOriginal = clonarGrade(modelo.grade);
+        tabuleiroJogo = clonarGrade(modelo.grade);
+        numeros = {};
+        ultimoCampoFocado = null;
+
+        const totalLinhas = tabuleiroOriginal.length;
+        const totalColunas = tabuleiroOriginal[0].length;
+
+        tabuleiroEl.style.setProperty("--colunas", totalColunas);
+        tabuleiroEl.innerHTML = "";
+
+        for (let i = 0; i < totalLinhas; i++) {
+            for (let j = 0; j < totalColunas; j++) {
+                if (tabuleiroOriginal[i][j] === "X") {
+                    const parede = document.createElement("div");
+                    parede.className = "parede";
+                    tabuleiroEl.appendChild(parede);
+                } else {
+                    const input = document.createElement("input");
+                    input.type = "number";
+                    input.name = `c-${i}-${j}`;
+                    input.id = `c-${i}-${j}`;
+                    input.className = "campo";
+                    input.min = "0";
+                    input.max = "9";
+                    tabuleiroEl.appendChild(input);
+
+                    tabuleiroOriginal[i][j] = Math.floor(Math.random() * 10);
+                }
+            }
+        }
+
+        tabuleiroOriginal.forEach((linha, i) => {
+            let strNum = "";
+            let indices = [];
+
+            linha.forEach((casa, j) => {
+                if (casa !== "X") {
+                    strNum += casa.toString();
+                    indices.push(j);
+                } else {
+                    registrarNumero(strNum, "linha", i, indices);
+                    strNum = "";
+                    indices = [];
+                }
+            });
+
+            registrarNumero(strNum, "linha", i, indices);
+        });
+
+        for (let coluna = 0; coluna < totalColunas; coluna++) {
+            let strNum = "";
+            let indices = [];
+
+            for (let linha = 0; linha < totalLinhas; linha++) {
+                const casa = tabuleiroOriginal[linha][coluna];
+
+                if (casa !== "X") {
+                    strNum += casa.toString();
+                    indices.push(linha);
+                } else {
+                    registrarNumero(strNum, "coluna", coluna, indices);
+                    strNum = "";
+                    indices = [];
+                }
+            }
+
+            registrarNumero(strNum, "coluna", coluna, indices);
+        }
+
+        renderizarListasNumeros();
+
+        const chavesNum = Object.keys(numeros);
+        const chaveNumSorteado = chavesNum[Math.floor(Math.random() * chavesNum.length)];
+        const numSorteado = numeros[chaveNumSorteado];
+
+        if (numSorteado) {
+            for (let c = 0; c < numSorteado.index.length; c++) {
+                const ind = numSorteado.index[c];
+
+                if (numSorteado.sent === "linha") {
+                    const el = document.getElementById(`c-${numSorteado.eixo}-${ind}`);
+                    el.value = tabuleiroOriginal[numSorteado.eixo][ind];
+                    el.disabled = true;
+                    tabuleiroJogo[numSorteado.eixo][ind] = tabuleiroOriginal[numSorteado.eixo][ind];
+                } else if (numSorteado.sent === "coluna") {
+                    const el = document.getElementById(`c-${ind}-${numSorteado.eixo}`);
+                    el.value = tabuleiroOriginal[ind][numSorteado.eixo];
+                    el.disabled = true;
+                    tabuleiroJogo[ind][numSorteado.eixo] = tabuleiroOriginal[ind][numSorteado.eixo];
+                }
+            }
+
+            const opcInicial = document.getElementById(`opc-num-${chaveNumSorteado}`);
+            if (opcInicial) {
+                opcInicial.style.textDecorationLine = "line-through";
+            }
+        }
+
+        listaCamposDireita = Array.from(document.querySelectorAll(".campo"));
+        listaCamposBaixo = [...listaCamposDireita].sort((a, b) => {
+            const [linhaA, colA] = a.id.split("-").slice(1).map(Number);
+            const [linhaB, colB] = b.id.split("-").slice(1).map(Number);
+            return colA - colB || linhaA - linhaB;
+        });
+
+        listaCamposDireita.forEach((campo) => {
+            campo.addEventListener("focus", () => {
+                ultimoCampoFocado = campo;
+                atualizarDestaqueNumero(campo);
+            });
+
+            campo.addEventListener("input", () => {
+                const digito = campo.value.replace(/[^0-9]/g, "").slice(-1);
+                campo.value = digito;
+
+                const [linhaCampo, colunaCampo] = campo.id.split("-").slice(1).map(Number);
+                tabuleiroJogo[linhaCampo][colunaCampo] = digito === "" ? null : Number(digito);
+
+                for (const [chave, valor] of Object.entries(numeros)) {
+                    let numCorreto = true;
+                    for (let c = 0; c < valor.index.length; c++) {
+                        const ind = valor.index[c];
+
+                        if (
+                            (valor.sent === "linha" && tabuleiroJogo[valor.eixo][ind] != tabuleiroOriginal[valor.eixo][ind]) ||
+                            (valor.sent === "coluna" && tabuleiroJogo[ind][valor.eixo] != tabuleiroOriginal[ind][valor.eixo])
+                        ) {
+                            numCorreto = false;
+                            break;
+                        }
+                    }
+
+                    if (numCorreto) {
+                        for (let c = 0; c < valor.index.length; c++) {
+                            const ind = valor.index[c];
+
+                            if (valor.sent === "linha") {
+                                document.getElementById(`c-${valor.eixo}-${ind}`).disabled = true;
+                            } else if (valor.sent === "coluna") {
+                                document.getElementById(`c-${ind}-${valor.eixo}`).disabled = true;
+                            }
+                        }
+
+                        const itemOpcao = document.getElementById(`opc-num-${chave}`);
+                        if (itemOpcao) {
+                            itemOpcao.style.textDecorationLine = "line-through";
+                        }
+                    }
+                }
+
+                verificarVitoria();
+                atualizarDestaqueNumero(campo);
+
+                if (digito !== "") {
+                    const listaAtiva = setaSentido && setaSentido.value === "baixo"
+                        ? listaCamposBaixo
+                        : listaCamposDireita;
+
+                    const idxAtual = listaAtiva.indexOf(campo);
+
+                    for (let passo = 1; passo <= listaAtiva.length; passo++) {
+                        const proximoIndice = (idxAtual + passo) % listaAtiva.length;
+                        const proximoCampo = listaAtiva[proximoIndice];
+
+                        if (!proximoCampo.disabled) {
+                            proximoCampo.focus();
+                            break;
+                        }
+                    }
+                }
+            });
+
+            campo.addEventListener("keydown", (event) => {
+                if (event.key === "Backspace") {
+                    if (campo.value !== "") return;
+                    event.preventDefault();
+
+                    const listaAtiva = setaSentido && setaSentido.value === "baixo"
+                        ? listaCamposBaixo
+                        : listaCamposDireita;
+
+                    const idxAtual = listaAtiva.indexOf(campo);
+                    if (idxAtual === -1 || listaAtiva.length === 0) return;
+
+                    for (let passo = 1; passo <= listaAtiva.length; passo++) {
+                        const indiceAnterior = (idxAtual - passo + listaAtiva.length) % listaAtiva.length;
+                        const campoAnterior = listaAtiva[indiceAnterior];
+
+                        if (!campoAnterior.disabled) {
+                            campoAnterior.value = "";
+                            campoAnterior.focus();
+
+                            const [linhaAnt, colunaAnt] = campoAnterior.id.split("-").slice(1).map(Number);
+                            tabuleiroJogo[linhaAnt][colunaAnt] = null;
+                            break;
+                        }
+                    }
+                    return;
+                }
+
+                const tecla = event.key.toLowerCase();
+                let delta = null;
+
+                if (event.key === "ArrowUp" || tecla === "w") {
+                    delta = [-1, 0];
+                } else if (event.key === "ArrowDown" || tecla === "s") {
+                    delta = [1, 0];
+                } else if (event.key === "ArrowLeft" || tecla === "a") {
+                    delta = [0, -1];
+                } else if (event.key === "ArrowRight" || tecla === "d") {
+                    delta = [0, 1];
+                }
+
+                if (!delta) return;
+
+                event.preventDefault();
+                const [linhaCampo, colunaCampo] = campo.id.split("-").slice(1).map(Number);
+                focarNaDirecao(linhaCampo, colunaCampo, delta[0], delta[1]);
+            });
+        });
+
+        const primeiroLivre = listaCamposDireita.find(c => !c.disabled);
+        if (primeiroLivre) {
+            ultimoCampoFocado = primeiroLivre;
+            primeiroLivre.focus();
+            atualizarDestaqueNumero(primeiroLivre);
+        }
+    }
+
+    if (btnTabuleiroAleatorio) {
+        btnTabuleiroAleatorio.addEventListener("click", function () {
+            const chavesTabuleiros = Object.keys(TABULEIROS);
+            const indiceTabuleiro = Math.floor(Math.random() * chavesTabuleiros.length);
+            const tabuleiroSorteado = chavesTabuleiros[indiceTabuleiro];
+
+            if (seletorTabuleiro) {
+                seletorTabuleiro.value = tabuleiroSorteado;
+            }
+
+            iniciarJogo(tabuleiroSorteado);
+        });
+    }
+
+    if (seletorTabuleiro) {
+        seletorTabuleiro.addEventListener("change", () => {
+            iniciarJogo(seletorTabuleiro.value);
+        });
+        iniciarJogo(seletorTabuleiro.value);
+    } else {
+        iniciarJogo("classico");
+    }
+});

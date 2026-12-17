@@ -1,0 +1,627 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 20px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Botão de alternância de tema */
+#dark-mode-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+    z-index: 10;
+}
+
+#dark-mode-btn:hover {
+    background-color: #eff6ff;
+    border-color: #3b82f6;
+    color: #2563eb;
+}
+
+#dark-mode-btn:active {
+    transform: scale(0.94);
+}
+
+/* Cabeçalho e seletor de tabuleiro */
+#topo {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+#topo h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #0f172a;
+}
+
+#topo p {
+    font-size: 0.92rem;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+#controles-tabuleiro {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+#seletor-tabuleiro {
+    padding: 7px 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #0f172a;
+    background-color: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+#seletor-tabuleiro:hover,
+#seletor-tabuleiro:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Área principal: direção + tabuleiro + painel lateral */
+#jogo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+    max-width: 1140px;
+}
+
+/* Botão de direção do foco */
+#seta-sentido {
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: #2563eb;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    position: sticky;
+    top: 20px;
+}
+
+#seta-sentido:hover {
+    background-color: #eff6ff;
+    border-color: #3b82f6;
+}
+
+#seta-sentido:active {
+    transform: scale(0.95);
+}
+
+#seta-sentido[value="baixo"] {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+#seta-sentido[value="baixo"]:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+/* Tabuleiro */
+#tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(var(--colunas, 13), 38px);
+    gap: 3px;
+    background-color: #cbd5e1;
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    position: sticky;
+    top: 20px;
+}
+
+.campo {
+    width: 38px;
+    height: 38px;
+    background-color: #ffffff;
+    border: 1.5px solid #94a3b8;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.campo::-webkit-inner-spin-button,
+.campo::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.campo:hover:not(:disabled) {
+    border-color: #3b82f6;
+}
+
+.campo:focus {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    z-index: 1;
+}
+
+/* Células já acertadas ou iniciais */
+.campo:disabled {
+    background-color: #dcfce7;
+    border-color: #86efac;
+    color: #166534;
+    cursor: default;
+}
+
+/* Casas vazias (paredes) */
+.parede {
+    width: 38px;
+    height: 38px;
+    background-color: transparent;
+}
+
+/* Painel lateral com a lista de números */
+#painel-numeros {
+    flex: 1;
+    min-width: 280px;
+    max-width: 460px;
+    background-color: #ffffff;
+    padding: 20px 22px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#painel-numeros > h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#numeros h3 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    margin-top: 14px;
+    margin-bottom: 8px;
+}
+
+#numeros h3:first-child {
+    margin-top: 0;
+}
+
+#numeros ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#numeros li {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+/* Estilo automático quando o JS aplica text-decoration-line: line-through */
+#numeros li[style*="line-through"] {
+    background-color: #f8fafc;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+    opacity: 0.75;
+}
+
+/* Dark mode */
+body.dark-mode {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+body.dark-mode #dark-mode-btn {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #475569;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode #dark-mode-btn:hover {
+    background-color: #334155;
+    border-color: #60a5fa;
+    color: #93c5fd;
+}
+
+body.dark-mode #topo h1 {
+    color: #f8fafc;
+}
+
+body.dark-mode #topo p,
+body.dark-mode #controles-tabuleiro {
+    color: #94a3b8;
+}
+
+body.dark-mode #seletor-tabuleiro {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #475569;
+}
+
+body.dark-mode #seletor-tabuleiro:hover,
+body.dark-mode #seletor-tabuleiro:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+body.dark-mode #tabuleiro {
+    background-color: #334155;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .campo {
+    background-color: #1e293b;
+    border-color: #475569;
+    color: #f8fafc;
+}
+
+body.dark-mode .campo:hover:not(:disabled) {
+    border-color: #60a5fa;
+}
+
+body.dark-mode .campo:focus {
+    border-color: #3b82f6;
+    background-color: #172554;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+body.dark-mode .campo:disabled {
+    background-color: #14532d;
+    border-color: #22c55e;
+    color: #bbf7d0;
+}
+
+body.dark-mode #painel-numeros {
+    background-color: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+body.dark-mode #painel-numeros > h2 {
+    color: #f8fafc;
+    border-bottom-color: #334155;
+}
+
+body.dark-mode #numeros h3 {
+    color: #94a3b8;
+}
+
+body.dark-mode #numeros li {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+body.dark-mode #numeros li[style*="line-through"] {
+    background-color: #1e293b;
+    color: #64748b;
+    border-color: #334155;
+    opacity: 0.7;
+}
+
+body.dark-mode #seta-sentido {
+    background-color: #1e293b;
+    color: #60a5fa;
+    border-color: #475569;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode #seta-sentido:hover {
+    background-color: #334155;
+    border-color: #60a5fa;
+}
+
+body.dark-mode #seta-sentido[value="baixo"] {
+    background-color: #2563eb;
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+body.dark-mode #seta-sentido[value="baixo"]:hover {
+    background-color: #1d4ed8;
+}
+
+/* Card / Modal de Vitória */
+#modal-vitoria {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+    animation: surgirFundo 0.2s ease;
+}
+
+#modal-vitoria.oculto {
+    display: none;
+}
+
+.card-vitoria {
+    background-color: #ffffff;
+    color: #0f172a;
+    width: 100%;
+    max-width: 380px;
+    padding: 32px 28px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+    text-align: center;
+    animation: surgirCard 0.25s ease;
+}
+
+.icone-vitoria {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background-color: #dcfce7;
+    color: #16a34a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.card-vitoria h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.card-vitoria p {
+    font-size: 0.96rem;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+#btn-jogar-novamente {
+    width: 100%;
+    padding: 12px 18px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+#btn-jogar-novamente:hover {
+    background-color: #1d4ed8;
+}
+
+#btn-jogar-novamente:active {
+    transform: scale(0.98);
+}
+
+/* Dark mode para o card de vitória */
+body.dark-mode .card-vitoria {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .icone-vitoria {
+    background-color: #14532d;
+    color: #4ade80;
+}
+
+body.dark-mode .card-vitoria p {
+    color: #94a3b8;
+}
+
+/* Botão de sortear tabuleiro ao lado do seletor */
+#sorteia-tabuleiro-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: #2563eb;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.98rem;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+#sorteia-tabuleiro-btn:hover {
+    background-color: #eff6ff;
+    border-color: #3b82f6;
+    color: #1d4ed8;
+}
+
+#sorteia-tabuleiro-btn:hover i {
+    transform: rotate(15deg);
+    transition: transform 0.15s ease;
+}
+
+#sorteia-tabuleiro-btn:active {
+    transform: scale(0.94);
+}
+
+#sorteia-tabuleiro-btn:focus-visible {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+/* Dark mode para o botão de sortear tabuleiro */
+body.dark-mode #sorteia-tabuleiro-btn {
+    background-color: #1e293b;
+    color: #60a5fa;
+    border-color: #475569;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+body.dark-mode #sorteia-tabuleiro-btn:hover {
+    background-color: #334155;
+    border-color: #60a5fa;
+    color: #93c5fd;
+}
+
+/* Destaque das células pertencentes ao mesmo número no sentido selecionado */
+.campo.campo-destacado {
+    border-color: #2563eb;
+    box-shadow: inset 0 0 0 2px rgba(37, 99, 235, 0.45);
+    background-color: #f0f7ff;
+}
+
+.campo.campo-destacado:disabled {
+    border-color: #16a34a;
+    box-shadow: inset 0 0 0 2px rgba(22, 163, 74, 0.55);
+}
+
+body.dark-mode .campo.campo-destacado {
+    border-color: #60a5fa;
+    box-shadow: inset 0 0 0 2px rgba(96, 165, 250, 0.5);
+    background-color: #1e293b;
+}
+
+body.dark-mode .campo.campo-destacado:disabled {
+    border-color: #4ade80;
+    box-shadow: inset 0 0 0 2px rgba(74, 222, 128, 0.55);
+}
+
+/* Coluna lateral esquerda: direção do foco + contador de dígitos */
+#controles-foco {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: sticky;
+    top: 20px;
+}
+
+#controles-foco #seta-sentido {
+    position: static;
+}
+
+#indicador-digitos {
+    min-width: 46px;
+    padding: 5px 8px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1.5px solid #cbd5e1;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.25;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+body.dark-mode #indicador-digitos {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border-color: #475569;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes surgirFundo {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes surgirCard {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 600px) {
+    #tabuleiro {
+        grid-template-columns: repeat(var(--colunas, 13), 24px);
+        gap: 2px;
+        padding: 8px;
+    }
+
+    .campo,
+    .parede {
+        width: 24px;
+        height: 24px;
+        font-size: 0.82rem;
+        border-radius: 4px;
+    }
+}
