@@ -73,96 +73,95 @@ document.addEventListener("DOMContentLoaded", () => {
         },
 
         grade4x4: {
-    nome: "Mini Grade (4×4)",
-    grade: [
-        [null, null, null, null],
-        [null, null, null, null],
-        [null, null, null, null],
-        [null, null, null, null]
-    ]
-},
+            nome: "Mini Grade (4×4)",
+            grade: [
+                [null, null, null, null],
+                [null, null, null, null],
+                [null, null, null, null],
+                [null, null, null, null]
+            ]
+        },
 
-cruz: {
-    nome: "Cruz (7×7)",
-    grade: [
-        ["X", "X", null, null, null, "X", "X"],
-        ["X", "X", null, null, null, "X", "X"],
-        [null, null, null, null, null, null, null],
-        [null, null, null, null, null, null, null],
-        [null, null, null, null, null, null, null],
-        ["X", "X", null, null, null, "X", "X"],
-        ["X", "X", null, null, null, "X", "X"]
-    ]
-},
+        cruz: {
+            nome: "Cruz (7×7)",
+            grade: [
+                ["X", "X", null, null, null, "X", "X"],
+                ["X", "X", null, null, null, "X", "X"],
+                [null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null],
+                ["X", "X", null, null, null, "X", "X"],
+                ["X", "X", null, null, null, "X", "X"]
+            ]
+        },
 
-escada: {
-    nome: "Escada (8×8)",
-    grade: [
-        [null, null, null, null, "X", "X", "X", "X"],
-        [null, null, null, null, "X", "X", "X", "X"],
-        ["X", "X", null, null, null, null, "X", "X"],
-        ["X", "X", null, null, null, null, "X", "X"],
-        ["X", "X", "X", "X", null, null, null, null],
-        ["X", "X", "X", "X", null, null, null, null],
-        [null, null, "X", "X", "X", "X", null, null],
-        [null, null, "X", "X", "X", "X", null, null]
-    ]
-},
+        escada: {
+            nome: "Escada (8×8)",
+            grade: [
+                [null, null, null, null, "X", "X", "X", "X"],
+                [null, null, null, null, "X", "X", "X", "X"],
+                ["X", "X", null, null, null, null, "X", "X"],
+                ["X", "X", null, null, null, null, "X", "X"],
+                ["X", "X", "X", "X", null, null, null, null],
+                ["X", "X", "X", "X", null, null, null, null],
+                [null, null, "X", "X", "X", "X", null, null],
+                [null, null, "X", "X", "X", "X", null, null]
+            ]
+        },
 
-labirinto: {
-    nome: "Labirinto (10×10)",
-    grade: [
-        [null, null, null, "X", null, null, null, "X", null, null],
-        [null, null, null, "X", null, null, null, "X", null, null],
-        ["X", "X", null, null, null, "X", null, null, null, "X"],
-        [null, null, null, "X", null, "X", "X", null, null, null],
-        [null, null, null, "X", null, null, null, null, "X", "X"],
-        ["X", "X", null, null, null, null, "X", null, null, null],
-        [null, null, null, "X", "X", null, "X", null, null, null],
-        [null, null, "X", null, null, null, null, null, "X", "X"],
-        [null, null, "X", null, null, "X", null, null, null, null],
-        ["X", "X", null, null, null, "X", null, null, null, null]
-    ]
-},
+        labirinto: {
+            nome: "Labirinto (10×10)",
+            grade: [
+                [null, null, null, "X", null, null, null, "X", null, null],
+                [null, null, null, "X", null, null, null, "X", null, null],
+                ["X", "X", null, null, null, "X", null, null, null, "X"],
+                [null, null, null, "X", null, "X", "X", null, null, null],
+                [null, null, null, "X", null, null, null, null, "X", "X"],
+                ["X", "X", null, null, null, null, "X", null, null, null],
+                [null, null, null, "X", "X", null, "X", null, null, null],
+                [null, null, "X", null, null, null, null, null, "X", "X"],
+                [null, null, "X", null, null, "X", null, null, null, null],
+                ["X", "X", null, null, null, "X", null, null, null, null]
+            ]
+        },
 
-diamante: {
-    nome: "Diamante Vazado (12×12)",
-    grade: [
-        ["X", "X", "X", null, null, null, null, null, null, "X", "X", "X"],
-        ["X", "X", null, null, null, null, null, null, null, null, "X", "X"],
-        ["X", null, null, null, null, "X", "X", null, null, null, null, "X"],
-        [null, null, null, null, "X", "X", "X", "X", null, null, null, null],
-        [null, null, null, "X", null, null, null, null, "X", null, null, null],
-        [null, null, "X", "X", null, null, null, null, "X", "X", null, null],
-        [null, null, "X", "X", null, null, null, null, "X", "X", null, null],
-        [null, null, null, "X", null, null, null, null, "X", null, null, null],
-        [null, null, null, null, "X", "X", "X", "X", null, null, null, null],
-        ["X", null, null, null, null, "X", "X", null, null, null, null, "X"],
-        ["X", "X", null, null, null, null, null, null, null, null, "X", "X"],
-        ["X", "X", "X", null, null, null, null, null, null, "X", "X", "X"]
-    ]
-},
+        diamante: {
+            nome: "Diamante Vazado (12×12)",
+            grade: [
+                ["X", "X", "X", null, null, null, null, null, null, "X", "X", "X"],
+                ["X", "X", null, null, null, null, null, null, null, null, "X", "X"],
+                ["X", null, null, null, null, "X", "X", null, null, null, null, "X"],
+                [null, null, null, null, "X", "X", "X", "X", null, null, null, null],
+                [null, null, null, "X", null, null, null, null, "X", null, null, null],
+                [null, null, "X", "X", null, null, null, null, "X", "X", null, null],
+                [null, null, "X", "X", null, null, null, null, "X", "X", null, null],
+                [null, null, null, "X", null, null, null, null, "X", null, null, null],
+                [null, null, null, null, "X", "X", "X", "X", null, null, null, null],
+                ["X", null, null, null, null, "X", "X", null, null, null, null, "X"],
+                ["X", "X", null, null, null, null, null, null, null, null, "X", "X"],
+                ["X", "X", "X", null, null, null, null, null, null, "X", "X", "X"]
+            ]
+        },
 
-catedral: {
-    nome: "Catedral (14×14)",
-    grade: [
-        [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
-        [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
-        [null, null, "X", "X", null, null, "X", "X", null, null, "X", "X", null, null],
-        ["X", "X", null, null, null, null, "X", "X", null, null, null, null, "X", "X"],
-        [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
-        [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
-        [null, null, "X", "X", null, null, null, null, null, null, "X", "X", null, null],
-        [null, null, "X", "X", null, null, null, null, null, null, "X", "X", null, null],
-        [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
-        [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
-        ["X", "X", null, null, null, null, "X", "X", null, null, null, null, "X", "X"],
-        [null, null, "X", "X", null, null, "X", "X", null, null, "X", "X", null, null],
-        [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
-        [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null]
-    ]
-}
-
+        catedral: {
+            nome: "Catedral (14×14)",
+            grade: [
+                [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
+                [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
+                [null, null, "X", "X", null, null, "X", "X", null, null, "X", "X", null, null],
+                ["X", "X", null, null, null, null, "X", "X", null, null, null, null, "X", "X"],
+                [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
+                [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
+                [null, null, "X", "X", null, null, null, null, null, null, "X", "X", null, null],
+                [null, null, "X", "X", null, null, null, null, null, null, "X", "X", null, null],
+                [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
+                [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
+                ["X", "X", null, null, null, null, "X", "X", null, null, null, null, "X", "X"],
+                [null, null, "X", "X", null, null, "X", "X", null, null, "X", "X", null, null],
+                [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
+                [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null]
+            ]
+        }
     };
 
     const tabuleiroEl = document.getElementById("tabuleiro");
@@ -173,6 +172,7 @@ catedral: {
     const textoVitoria = document.getElementById("texto-vitoria");
     const btnJogarNovamente = document.getElementById("btn-jogar-novamente");
     const btnTabuleiroAleatorio = document.getElementById("sorteia-tabuleiro-btn");
+    const indicadorDigitos = document.getElementById("indicador-digitos");
 
     let tabuleiroOriginal = [];
     let tabuleiroJogo = [];
@@ -186,32 +186,32 @@ catedral: {
     }
 
     function definirSentido(novoSentido) {
-    if (!setaSentido || setaSentido.value === novoSentido) return;
+        if (!setaSentido || setaSentido.value === novoSentido) return;
 
-    if (novoSentido === "baixo") {
-        setaSentido.value = "baixo";
-        setaSentido.innerHTML = `<i class="fa-solid fa-down-long"></i>`;
-    } else {
-        setaSentido.value = "direita";
-        setaSentido.innerHTML = `<i class="fa-solid fa-right-long"></i>`;
-    }
-}
-
-function obterSequenciasDaCelula(linha, coluna) {
-    const todasSeq = Object.values(numeros);
-    let seqLinha = null;
-    let seqColuna = null;
-
-    for (const seq of todasSeq) {
-        if (seq.sent === "linha" && seq.eixo === linha && seq.index.includes(coluna)) {
-            seqLinha = seq;
-        } else if (seq.sent === "coluna" && seq.eixo === coluna && seq.index.includes(linha)) {
-            seqColuna = seq;
+        if (novoSentido === "baixo") {
+            setaSentido.value = "baixo";
+            setaSentido.innerHTML = `<i class="fa-solid fa-down-long"></i>`;
+        } else {
+            setaSentido.value = "direita";
+            setaSentido.innerHTML = `<i class="fa-solid fa-right-long"></i>`;
         }
     }
 
-    return { seqLinha, seqColuna };
-}
+    function obterSequenciasDaCelula(linha, coluna) {
+        const todasSeq = Object.values(numeros);
+        let seqLinha = null;
+        let seqColuna = null;
+
+        for (const seq of todasSeq) {
+            if (seq.sent === "linha" && seq.eixo === linha && seq.index.includes(coluna)) {
+                seqLinha = seq;
+            } else if (seq.sent === "coluna" && seq.eixo === coluna && seq.index.includes(linha)) {
+                seqColuna = seq;
+            }
+        }
+
+        return { seqLinha, seqColuna };
+    }
 
     function obterElementosSequencia(seq) {
         if (!seq) return [];
@@ -223,73 +223,48 @@ function obterSequenciasDaCelula(linha, coluna) {
         }).filter(Boolean);
     }
 
-    function encontrarSequenciaDaCelula(linha, coluna, sentidoPreferido) {
-        const todasSeq = Object.values(numeros);
-        let seqPrincipal = null;
-        let seqSecundaria = null;
+    function atualizarDestaqueNumero(campoBase = ultimoCampoFocado) {
+        document.querySelectorAll(".campo.campo-destacado").forEach((el) => {
+            el.classList.remove("campo-destacado");
+        });
 
-        for (const seq of todasSeq) {
-            const pertence =
-                (seq.sent === "linha" && seq.eixo === linha && seq.index.includes(coluna)) ||
-                (seq.sent === "coluna" && seq.eixo === coluna && seq.index.includes(linha));
+        if (!campoBase || !campoBase.classList.contains("campo")) {
+            if (indicadorDigitos) indicadorDigitos.textContent = "—";
+            return;
+        }
 
-            if (!pertence) continue;
+        const [linha, coluna] = campoBase.id.split("-").slice(1).map(Number);
+        const { seqLinha, seqColuna } = obterSequenciasDaCelula(linha, coluna);
 
-            if (seq.sent === sentidoPreferido) {
-                seqPrincipal = seq;
+        // Se existir apenas um sentido para esta célula, adapta a seta automaticamente
+        if (seqLinha && !seqColuna) {
+            definirSentido("direita");
+        } else if (seqColuna && !seqLinha) {
+            definirSentido("baixo");
+        }
+
+        const sentidoAtivo = setaSentido && setaSentido.value === "baixo" ? "coluna" : "linha";
+        const seq = sentidoAtivo === "coluna"
+            ? (seqColuna || seqLinha)
+            : (seqLinha || seqColuna);
+
+        const elementos = obterElementosSequencia(seq);
+        elementos.forEach((el) => {
+            el.classList.add("campo-destacado");
+        });
+
+        if (indicadorDigitos) {
+            if (seq && Array.isArray(seq.index) && seq.index.length > 0) {
+                const qtd = seq.index.length;
+                const rotuloSentido = seq.sent === "coluna" ? "Col" : "Lin";
+                indicadorDigitos.innerHTML = `${qtd}<br>díg.`;
+                indicadorDigitos.title = `${qtd} dígitos (${rotuloSentido})`;
             } else {
-                seqSecundaria = seq;
+                indicadorDigitos.textContent = "—";
+                indicadorDigitos.title = "";
             }
         }
-
-        return seqPrincipal || seqSecundaria || null;
     }
-
-    const indicadorDigitos = document.getElementById("indicador-digitos");
-
-function atualizarDestaqueNumero(campoBase = ultimoCampoFocado) {
-    document.querySelectorAll(".campo.campo-destacado").forEach((el) => {
-        el.classList.remove("campo-destacado");
-    });
-
-    if (!campoBase || !campoBase.classList.contains("campo")) {
-        if (indicadorDigitos) indicadorDigitos.textContent = "—";
-        return;
-    }
-
-    const [linha, coluna] = campoBase.id.split("-").slice(1).map(Number);
-    const { seqLinha, seqColuna } = obterSequenciasDaCelula(linha, coluna);
-
-    // Se existir apenas um sentido para esta célula, adapta a seta automaticamente
-    if (seqLinha && !seqColuna) {
-        definirSentido("direita");
-    } else if (seqColuna && !seqLinha) {
-        definirSentido("baixo");
-    }
-
-    const sentidoAtivo = setaSentido && setaSentido.value === "baixo" ? "coluna" : "linha";
-    const seq = sentidoAtivo === "coluna"
-        ? (seqColuna || seqLinha)
-        : (seqLinha || seqColuna);
-
-    const elementos = obterElementosSequencia(seq);
-    elementos.forEach((el) => {
-        el.classList.add("campo-destacado");
-    });
-
-    if (indicadorDigitos) {
-        if (seq && Array.isArray(seq.index) && seq.index.length > 0) {
-            const qtd = seq.index.length;
-            const rotuloSentido = seq.sent === "coluna" ? "Col" : "Lin";
-            indicadorDigitos.innerHTML = `${qtd}<br>díg.`;
-            indicadorDigitos.title = `${qtd} dígitos (${rotuloSentido})`;
-        } else {
-            indicadorDigitos.textContent = "—";
-            indicadorDigitos.title = "";
-        }
-    }
-}
-
 
     function sentidoFocus() {
         if (!setaSentido) return;
@@ -444,12 +419,14 @@ function atualizarDestaqueNumero(campoBase = ultimoCampoFocado) {
                     tabuleiroEl.appendChild(parede);
                 } else {
                     const input = document.createElement("input");
-                    input.type = "number";
+                    input.type = "text";
+                    input.inputMode = "numeric";
+                    input.pattern = "[0-9]*";
+                    input.autocomplete = "off";
+                    input.maxLength = 1;
                     input.name = `c-${i}-${j}`;
                     input.id = `c-${i}-${j}`;
                     input.className = "campo";
-                    input.min = "0";
-                    input.max = "9";
                     tabuleiroEl.appendChild(input);
 
                     tabuleiroOriginal[i][j] = Math.floor(Math.random() * 10);
@@ -658,8 +635,10 @@ function atualizarDestaqueNumero(campoBase = ultimoCampoFocado) {
     if (btnTabuleiroAleatorio) {
         btnTabuleiroAleatorio.addEventListener("click", function () {
             const chavesTabuleiros = Object.keys(TABULEIROS);
-            const indiceTabuleiro = Math.floor(Math.random() * chavesTabuleiros.length);
-            const tabuleiroSorteado = chavesTabuleiros[indiceTabuleiro];
+            const chaveAtual = seletorTabuleiro ? seletorTabuleiro.value : null;
+            const opcoesDisponiveis = chavesTabuleiros.filter(chave => chave !== chaveAtual);
+            const listaSorteio = opcoesDisponiveis.length > 0 ? opcoesDisponiveis : chavesTabuleiros;
+            const tabuleiroSorteado = listaSorteio[Math.floor(Math.random() * listaSorteio.length)];
 
             if (seletorTabuleiro) {
                 seletorTabuleiro.value = tabuleiroSorteado;
