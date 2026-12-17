@@ -146,20 +146,20 @@ document.addEventListener("DOMContentLoaded", () => {
         catedral: {
             nome: "Catedral (14×14)",
             grade: [
-                [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
+                [null, null, null, "X", null, null, null, null, null, null, null, null, null, null],
                 [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
                 [null, null, "X", "X", null, null, "X", "X", null, null, "X", "X", null, null],
-                ["X", "X", null, null, null, null, "X", "X", null, null, null, null, "X", "X"],
-                [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
-                [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
+                [null, "X", null, null, null, null, "X", "X", null, null, null, null, "X", "X"],
+                [null, null, null, null, "X", null, null, null, "X", "X", null, null, null, null],
+                [null, null, null, null, "X", "X", null, null, "X", null, null, null, null, null],
                 [null, null, "X", "X", null, null, null, null, null, null, "X", "X", null, null],
                 [null, null, "X", "X", null, null, null, null, null, null, "X", "X", null, null],
-                [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
-                [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
-                ["X", "X", null, null, null, null, "X", "X", null, null, null, null, "X", "X"],
+                [null, null, null, null, null, "X", null, null, "X", "X", null, null, null, null],
+                [null, null, null, null, "X", "X", null, null, null, "X", null, null, null, null],
+                ["X", "X", null, null, null, null, "X", "X", null, null, null, null, "X", null],
                 [null, null, "X", "X", null, null, "X", "X", null, null, "X", "X", null, null],
                 [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
-                [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null]
+                [null, null, null, null, null, null, null, null, null, null, "X", null, null, null]
             ]
         },
 
