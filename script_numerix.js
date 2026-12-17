@@ -146,20 +146,20 @@ document.addEventListener("DOMContentLoaded", () => {
         catedral: {
             nome: "Catedral (14×14)",
             grade: [
-                [null, null, null, null, null, null, "X", "X", null, null, null, null, null, null],
+                [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
                 [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
                 [null, null, "X", "X", null, null, "X", "X", null, null, "X", "X", null, null],
-                [null, "X", null, null, null, null, "X", "X", null, null, null, null, "X", null],
+                ["X", "X", null, null, null, null, "X", "X", null, null, null, null, "X", "X"],
                 [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
                 [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
-                ["X", null, "X", "X", null, null, null, null, null, null, "X", "X", null, "X"],
-                ["X", null, "X", "X", null, null, null, null, null, null, "X", "X", null, "X"],
+                [null, null, "X", "X", null, null, null, null, null, null, "X", "X", null, null],
+                [null, null, "X", "X", null, null, null, null, null, null, "X", "X", null, null],
                 [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
                 [null, null, null, null, "X", "X", null, null, "X", "X", null, null, null, null],
-                [null, "X", null, null, null, null, "X", "X", null, null, null, null, "X", null],
+                ["X", "X", null, null, null, null, "X", "X", null, null, null, null, "X", "X"],
                 [null, null, "X", "X", null, null, "X", "X", null, null, "X", "X", null, null],
                 [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
-            [null, null, null, null, null, null, "X", "X", null, null, null, null, null, null]
+                [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null]
             ]
         }
     };
@@ -183,6 +183,206 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function clonarGrade(grade) {
         return grade.map(linha => [...linha]);
+    }
+
+    function embaralharDigitos() {
+        const digitos = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+        for (let i = digitos.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [digitos[i], digitos[j]] = [digitos[j], digitos[i]];
+        }
+        return digitos;
+    }
+
+    function extrairSegmentosGrade(grade) {
+        const totalLinhas = grade.length;
+        const totalColunas = grade[0].length;
+        const segmentos = [];
+
+        for (let i = 0; i < totalLinhas; i++) {
+            let coords = [];
+            let indices = [];
+            for (let j = 0; j < totalColunas; j++) {
+                if (grade[i][j] !== "X") {
+                    coords.push([i, j]);
+                    indices.push(j);
+                } else {
+                    if (coords.length > 1) {
+                        segmentos.push({ sent: "linha", eixo: i, index: [...indices], coords: [...coords] });
+                    }
+                    coords = [];
+                    indices = [];
+                }
+            }
+            if (coords.length > 1) {
+                segmentos.push({ sent: "linha", eixo: i, index: [...indices], coords: [...coords] });
+            }
+        }
+
+        for (let coluna = 0; coluna < totalColunas; coluna++) {
+            let coords = [];
+            let indices = [];
+            for (let linha = 0; linha < totalLinhas; linha++) {
+                if (grade[linha][coluna] !== "X") {
+                    coords.push([linha, coluna]);
+                    indices.push(linha);
+                } else {
+                    if (coords.length > 1) {
+                        segmentos.push({ sent: "coluna", eixo: coluna, index: [...indices], coords: [...coords] });
+                    }
+                    coords = [];
+                    indices = [];
+                }
+            }
+            if (coords.length > 1) {
+                segmentos.push({ sent: "coluna", eixo: coluna, index: [...indices], coords: [...coords] });
+            }
+        }
+
+        return segmentos;
+    }
+
+    function gerarDigitosSemRepeticao(grade) {
+        const totalLinhas = grade.length;
+        const totalColunas = grade[0].length;
+        const celulasLivres = [];
+        const gradeGerada = clonarGrade(grade);
+
+        for (let i = 0; i < totalLinhas; i++) {
+            for (let j = 0; j < totalColunas; j++) {
+                if (grade[i][j] !== "X") {
+                    celulasLivres.push([i, j]);
+                }
+            }
+        }
+
+        const segmentos = extrairSegmentosGrade(grade);
+        const segmentosPorCelula = new Map();
+
+        segmentos.forEach((seg, idxSeg) => {
+            seg.coords.forEach(([l, c]) => {
+                const chave = `${l}-${c}`;
+                if (!segmentosPorCelula.has(chave)) {
+                    segmentosPorCelula.set(chave, []);
+                }
+                segmentosPorCelula.get(chave).push(idxSeg);
+            });
+        });
+
+        let iteracoes = 0;
+        const maxIteracoes = 40000;
+
+        function avaliarSegmentosAfetados(usadosSet) {
+            const adicionados = [];
+            for (const idxSeg of segmentos) {
+                const seg = idxSeg;
+                let completo = true;
+                let texto = "";
+
+                for (const [l, c] of seg.coords) {
+                    const val = gradeGerada[l][c];
+                    if (val === null || val === undefined) {
+                        completo = false;
+                        break;
+                    }
+                    texto += String(val);
+                }
+
+                if (completo) {
+                    if (usadosSet.has(texto)) {
+                        // Desfaz o que foi adicionado nesta verificação
+                        for (const item of adicionados) {
+                            usadosSet.delete(item);
+                        }
+                        return false;
+                    }
+                    usadosSet.add(texto);
+                    adicionados.push(texto);
+                }
+            }
+            return { adicionados };
+        }
+
+        function resolver(pos, usadosSet) {
+            if (iteracoes++ > maxIteracoes) return false;
+            if (pos === celulasLivres.length) return true;
+
+            const [lin, col] = celulasLivres[pos];
+            const candidatos = embaralharDigitos();
+
+            for (const dig of candidatos) {
+                gradeGerada[lin][col] = dig;
+
+                // Verifica se algum segmento já ficou completo com este dígito
+                const indicesSegs = segmentosPorCelula.get(`${lin}-${col}`) || [];
+                let conflito = false;
+                const novosValores = [];
+
+                for (const idxSeg of indicesSegs) {
+                    const seg = segmentos[idxSeg];
+                    let completo = true;
+                    let str = "";
+
+                    for (const [l, c] of seg.coords) {
+                        const v = gradeGerada[l][c];
+                        if (v === null || v === undefined) {
+                            completo = false;
+                            break;
+                        }
+                        str += String(v);
+                    }
+
+                    if (completo) {
+                        if (usadosSet.has(str) || novosValores.includes(str)) {
+                            conflito = true;
+                            break;
+                        }
+                        novosValores.push(str);
+                    }
+                }
+
+                if (!conflito) {
+                    novosValores.forEach(v => usadosSet.add(v));
+                    if (resolver(pos + 1, usadosSet)) {
+                        return true;
+                    }
+                    novosValores.forEach(v => usadosSet.delete(v));
+                }
+
+                gradeGerada[lin][col] = null;
+            }
+
+            return false;
+        }
+
+        const resolveu = resolver(0, new Set());
+
+        if (!resolveu) {
+            // Fallback caso um tabuleiro seja muito restrito
+            const usadosFallback = new Set();
+            for (const [l, c] of celulasLivres) {
+                if (gradeGerada[l][c] === null || gradeGerada[l][c] === undefined) {
+                    gradeGerada[l][c] = Math.floor(Math.random() * 10);
+                }
+            }
+            for (const seg of segmentos) {
+                let str = seg.coords.map(([l, c]) => gradeGerada[l][c]).join("");
+                if (usadosFallback.has(str)) {
+                    const ultima = seg.coords[seg.coords.length - 1];
+                    for (let d = 0; d <= 9; d++) {
+                        gradeGerada[ultima[0]][ultima[1]] = d;
+                        const teste = seg.coords.map(([l, c]) => gradeGerada[l][c]).join("");
+                        if (!usadosFallback.has(teste)) {
+                            str = teste;
+                            break;
+                        }
+                    }
+                }
+                usadosFallback.add(str);
+            }
+        }
+
+        return gradeGerada;
     }
 
     function definirSentido(novoSentido) {
@@ -236,7 +436,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const [linha, coluna] = campoBase.id.split("-").slice(1).map(Number);
         const { seqLinha, seqColuna } = obterSequenciasDaCelula(linha, coluna);
 
-        // Se existir apenas um sentido para esta célula, adapta a seta automaticamente
         if (seqLinha && !seqColuna) {
             definirSentido("direita");
         } else if (seqColuna && !seqLinha) {
@@ -322,7 +521,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function registrarNumero(strNum, sent, eixo, indices) {
-        if (strNum.length > 1) {
+        if (strNum.length > 1 && !numeros[strNum]) {
             numeros[strNum] = {
                 comp: strNum.length,
                 sent: sent,
@@ -400,7 +599,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const modelo = TABULEIROS[chaveTabuleiro] || TABULEIROS.classico;
 
-        tabuleiroOriginal = clonarGrade(modelo.grade);
+        tabuleiroOriginal = gerarDigitosSemRepeticao(modelo.grade);
         tabuleiroJogo = clonarGrade(modelo.grade);
         numeros = {};
         ultimoCampoFocado = null;
@@ -428,8 +627,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     input.id = `c-${i}-${j}`;
                     input.className = "campo";
                     tabuleiroEl.appendChild(input);
-
-                    tabuleiroOriginal[i][j] = Math.floor(Math.random() * 10);
                 }
             }
         }
