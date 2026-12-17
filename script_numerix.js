@@ -161,7 +161,34 @@ document.addEventListener("DOMContentLoaded", () => {
                 [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null],
                 [null, null, null, "X", null, null, null, null, null, null, "X", null, null, null]
             ]
+        },
+
+        torre : {
+            nome : "Torre (20x10)",
+            grade : [
+                [null, "X", null, "X", null, null, "X", null, "X", null],
+                [null, null, null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null, null, null],
+                ["X", null, null, null, null, null, null, null, null, "X"],
+                ["X", null, null, null, null, null, null, null, null, "X"],
+                ["X", "X", null, "X", null, null, "X", null, "X", "X"],
+                ["X", "X", null, "X", null, null, "X", null, "X", "X"],
+                ["X", "X", null, "X, null, null, "X", null, "X", "X"],
+                ["X", "X", null, null, null, null, null, null, "X", "X"],
+                ["X", "X", null, null, null, null, null, null, "X", "X"],
+                ["X", "X", null, null, null, null, null, null, "X", "X"],
+                ["X", "X", null, "X, null, null, "X", null, "X", "X"],
+                ["X", "X", null, "X", null, null, "X", null, "X", "X"],
+                ["X", "X", null, "X", null, null, "X", null, "X", "X"],
+                ["X", null, null, null, null, null, null, null, null, "X"],
+                ["X", null, null, null, null, null, null, null, null, "X"],
+                [null, null, null, null, null, null, null, null, null, null],
+                [null, "X", null, null, null, null, null, null, "X", null],
+                [null, "X", null, null, "X", "X", null, null, "X", null],
+                [null, null, null, null, "X", "X", null, null, null, null]
+            ]
         }
+
     };
 
     const tabuleiroEl = document.getElementById("tabuleiro");
