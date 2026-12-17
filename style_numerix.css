@@ -609,19 +609,112 @@ body.dark-mode #indicador-digitos {
     }
 }
 
-/* Responsividade para telas menores */
-@media (max-width: 600px) {
+/* Responsividade para tablets e celulares */
+@media (max-width: 768px) {
+    body {
+        padding: 16px 10px 28px;
+    }
+
+    #dark-mode-btn {
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    #topo {
+        margin-bottom: 16px;
+        padding-right: 44px; /* espaço para não sobrepor o botão de tema */
+        padding-left: 44px;
+    }
+
+    #topo h1 {
+        font-size: 1.55rem;
+    }
+
+    #topo p {
+        font-size: 0.84rem;
+    }
+
+    #controles-tabuleiro {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    #seletor-tabuleiro {
+        max-width: calc(100vw - 90px);
+        font-size: 0.86rem;
+        padding: 7px 10px;
+    }
+
+    /* Empilha: controles de foco -> tabuleiro -> painel de números */
+    #jogo {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+
+    /* Deixa seta de sentido e contador lado a lado acima do tabuleiro */
+    #controles-foco {
+        flex-direction: row;
+        position: static;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+    }
+
+    #indicador-digitos br {
+        display: none;
+    }
+
+    #indicador-digitos {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 12px;
+        font-size: 0.85rem;
+    }
+
+    #indicador-digitos::before {
+        content: "";
+    }
+
+    /* Tamanho dinâmico: o tabuleiro nunca ultrapassa a largura da tela */
     #tabuleiro {
-        grid-template-columns: repeat(var(--colunas, 13), 24px);
+        position: static;
+        --lado-celula: min(38px, calc((100vw - 44px - (var(--colunas, 13) - 1) * 2px) / var(--colunas, 13)));
+        grid-template-columns: repeat(var(--colunas, 13), var(--lado-celula));
         gap: 2px;
         padding: 8px;
+        max-width: 100%;
     }
 
     .campo,
     .parede {
-        width: 24px;
-        height: 24px;
-        font-size: 0.82rem;
+        width: var(--lado-celula);
+        height: var(--lado-celula);
+        font-size: clamp(0.75rem, calc(var(--lado-celula) * 0.5), 1.1rem);
         border-radius: 4px;
+        border-width: 1px;
+    }
+
+    /* Painel de números ocupa a largura toda abaixo do tabuleiro */
+    #painel-numeros {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 16px 14px;
+    }
+
+    #numeros li {
+        font-size: 0.88rem;
+        padding: 5px 9px;
+    }
+
+    .card-vitoria {
+        padding: 24px 20px;
     }
 }
