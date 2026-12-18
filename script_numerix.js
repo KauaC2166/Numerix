@@ -187,6 +187,57 @@ document.addEventListener("DOMContentLoaded", () => {
                 [null, "X", null, null, "X", "X", null, null, "X", null],
                 [null, null, null, null, "X", "X", null, null, null, null]
             ]
+        },
+
+        coracao : {
+            nome: "Coração (7x7)", 
+            grade: [
+                ["X", null, null, "X", null, null, "X"],
+                [null, "X", null, null, null, "X", null],
+                [null, "X", "X", null, "X", "X", null],
+                [null, null, "X", null, "X", null, null],
+                ["X", null, null, null, null, null, "X"],
+                ["X", "X", null, null, null, "X", "X"],
+                ["X", "X", "X", null, "X", "X", "X"]
+            ]
+        },
+
+        estrela : {
+            nome: "Estrela (15x17)",
+            grade: [
+                ["X", "X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X", "X"],
+                ["X", "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X", "X"],
+                ["X", "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X", "X"],
+                ["X", "X", "X", "X", "X", "X", null, null, null, null, null, "X", "X", "X", "X", "X", "X"],
+                ["X", "X", "X", "X", "X", "X", null, null, null, null, null, "X", "X", "X", "X", "X", "X"],
+                ["X", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "X"],
+                [null, null, null, null, null null, null, null, null, null, null, null, null, null, null, null, null],
+                ["X", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "X"],
+                ["X", "X", null, null, null, null, null, null, null, null, null, null, null, null, null, "X", "X"],
+                ["X", "X", "X", "X", null null, null, null, null, null, null, null, null, "X", "X", "X", "X"],
+                ["X", "X", "X", "X", null, null, null, null, null, null, null, null, null, "X", "X", "X", "X"],
+                ["X", "X", "X", null, null, null, null, null, null, null, null, null, null, null, "X", "X", "X"],
+                ["X", "X", "X", null, null, null, null, null, "X", null, null, null, null, null, "X", "X", "X"],
+                ["X", "X", null, null, null null, null, "X", "X", "X", null, null, null, null, null, "X", "X"],
+                ["X", "X", "X", null, null, "X", "X", "X", "X", "X", "", "X", null, null, "X", "X", "X"],
+            ]
+        },
+        
+        espadas : {
+            nome: "Espadas (11x11)",
+            grade: [
+                ["X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X"],
+                ["X", "X", "X", "X", null, null, null, "X", "X", "X", "X"],
+                ["X", "X", "X", null, null, null, null, null, "X", "X", "X"],
+                ["X", "X", null, null, null, null, null, null, null, "X", "X"],
+                ["X", null, null, null, null, null, null, null, null, null, "X"],
+                [null, null, null, null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null, null, null, null],
+                ["X", null, null, null, "X", null, "X", null, null, null, "X"],
+                ["X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X"],
+                ["X", "X", "X", "X", null, null, null, "X", "X", "X", "X"],
+                ["X", "X", "X", null, null, "X", null, null, "X", "X", "X"]
+            ]
         }
 
     };
