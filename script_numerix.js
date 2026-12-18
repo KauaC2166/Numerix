@@ -163,9 +163,9 @@ document.addEventListener("DOMContentLoaded", () => {
             ]
         },
 
-        torre : {
-            nome : "Torre (20x10)",
-            grade : [
+        torre: {
+            nome: "Torre (20×10)",
+            grade: [
                 [null, "X", null, "X", null, null, "X", null, "X", null],
                 [null, null, null, null, null, null, null, null, null, null],
                 [null, null, null, null, null, null, null, null, null, null],
@@ -189,8 +189,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ]
         },
 
-        coracao : {
-            nome: "Coração (7x7)", 
+        coracao: {
+            nome: "Coração (7×7)",
             grade: [
                 ["X", null, null, "X", null, null, "X"],
                 [null, "X", null, null, null, "X", null],
@@ -202,8 +202,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ]
         },
 
-        estrela : {
-            nome: "Estrela (15x17)",
+        estrela: {
+            nome: "Estrela (15×17)",
             grade: [
                 ["X", "X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X", "X"],
                 ["X", "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X", "X"],
@@ -219,12 +219,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 ["X", "X", "X", null, null, null, null, null, null, null, null, null, null, null, "X", "X", "X"],
                 ["X", "X", "X", null, null, null, null, null, "X", null, null, null, null, null, "X", "X", "X"],
                 ["X", "X", null, null, null, null, null, "X", "X", "X", null, null, null, null, null, "X", "X"],
-                ["X", "X", "X", null, null, "X", "X", "X", "X", "X", "X", "X", null, null, "X", "X", "X"],
+                ["X", "X", "X", null, null, "X", "X", "X", "X", "X", "X", "X", null, null, "X", "X", "X"]
             ]
         },
-        
-        espadas : {
-            nome: "Espadas (11x11)",
+
+        espadas: {
+            nome: "Espadas (11×11)",
             grade: [
                 ["X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X"],
                 ["X", "X", "X", "X", null, null, null, "X", "X", "X", "X"],
@@ -239,11 +239,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 ["X", "X", "X", null, null, "X", null, null, "X", "X", "X"]
             ]
         }
-
     };
 
     const tabuleiroEl = document.getElementById("tabuleiro");
-    const seletorTabuleiro = document.getElementById("seletor-tabuleiro");
+    const gavetaTabuleiros = document.getElementById("gaveta-tabuleiros");
+    const backdropGaveta = document.getElementById("backdrop-gaveta");
+    const toggleGavetaBtn = document.getElementById("toggle-gaveta-btn");
+    const fecharGavetaBtn = document.getElementById("fechar-gaveta-btn");
+    const listaMiniaturasEl = document.getElementById("lista-miniaturas-tabuleiros");
+    const labelTabuleiroAtual = document.getElementById("label-tabuleiro-atual");
     const setaSentido = document.getElementById("seta-sentido");
     const darkModeBtn = document.getElementById("dark-mode-btn");
     const modalVitoria = document.getElementById("modal-vitoria");
@@ -252,12 +256,145 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnTabuleiroAleatorio = document.getElementById("sorteia-tabuleiro-btn");
     const indicadorDigitos = document.getElementById("indicador-digitos");
 
+    let tabuleiroAtual = "classico";
     let tabuleiroOriginal = [];
     let tabuleiroJogo = [];
     let numeros = {};
     let listaCamposDireita = [];
     let listaCamposBaixo = [];
     let ultimoCampoFocado = null;
+
+    function abrirGaveta() {
+        if (!gavetaTabuleiros) return;
+        gavetaTabuleiros.classList.remove("fechada");
+        gavetaTabuleiros.setAttribute("aria-hidden", "false");
+        if (backdropGaveta) backdropGaveta.classList.remove("oculto");
+        if (toggleGavetaBtn) toggleGavetaBtn.setAttribute("aria-expanded", "true");
+    }
+
+    function fecharGaveta() {
+        if (!gavetaTabuleiros) return;
+        gavetaTabuleiros.classList.add("fechada");
+        gavetaTabuleiros.setAttribute("aria-hidden", "true");
+        if (backdropGaveta) backdropGaveta.classList.add("oculto");
+        if (toggleGavetaBtn) toggleGavetaBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function contarCamposAbertos(grade) {
+        return grade.reduce(
+            (acc, linha) => acc + linha.filter(casa => casa !== "X").length,
+            0
+        );
+    }
+
+    function criarMiniaturaGrade(grade) {
+        const linhas = grade.length;
+        const colunas = grade[0].length;
+        const tamanho = 84;
+
+        const canvas = document.createElement("canvas");
+        canvas.className = "miniatura-canvas";
+        canvas.width = tamanho;
+        canvas.height = tamanho;
+
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return canvas;
+
+        const escuro = document.body.classList.contains("dark-mode");
+        const corSilhueta = escuro ? "#60a5fa" : "#2563eb";
+
+        const escala = Math.min(tamanho / colunas, tamanho / linhas);
+        const larguraTotal = colunas * escala;
+        const alturaTotal = linhas * escala;
+        const offsetX = (tamanho - larguraTotal) / 2;
+        const offsetY = (tamanho - alturaTotal) / 2;
+
+        ctx.clearRect(0, 0, tamanho, tamanho);
+        ctx.fillStyle = corSilhueta;
+
+        for (let i = 0; i < linhas; i++) {
+            for (let j = 0; j < colunas; j++) {
+                if (grade[i][j] !== "X") {
+                    const x = Math.floor(offsetX + j * escala);
+                    const y = Math.floor(offsetY + i * escala);
+                    const w = Math.ceil(offsetX + (j + 1) * escala) - x;
+                    const h = Math.ceil(offsetY + (i + 1) * escala) - y;
+                    ctx.fillRect(x, y, w, h);
+                }
+            }
+        }
+
+        return canvas;
+    }
+
+    function atualizarSelecaoVisualGaveta() {
+        const modelo = TABULEIROS[tabuleiroAtual] || TABULEIROS.classico;
+        if (labelTabuleiroAtual) {
+            labelTabuleiroAtual.textContent = modelo.nome;
+        }
+
+        if (!listaMiniaturasEl) return;
+        listaMiniaturasEl.querySelectorAll(".card-tabuleiro").forEach((card) => {
+            const ativa = card.dataset.chave === tabuleiroAtual;
+            card.classList.toggle("ativo", ativa);
+            card.setAttribute("aria-selected", String(ativa));
+        });
+    }
+
+    function renderizarGavetaMiniaturas() {
+        if (!listaMiniaturasEl) return;
+        listaMiniaturasEl.innerHTML = "";
+
+        Object.entries(TABULEIROS).forEach(([chave, modelo]) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "card-tabuleiro";
+            btn.dataset.chave = chave;
+            btn.setAttribute("role", "option");
+            btn.setAttribute("aria-selected", String(chave === tabuleiroAtual));
+
+            const mini = criarMiniaturaGrade(modelo.grade);
+            const titulo = document.createElement("span");
+            titulo.className = "miniatura-titulo";
+            titulo.textContent = modelo.nome;
+
+            const meta = document.createElement("span");
+            meta.className = "miniatura-meta";
+            meta.textContent = `${contarCamposAbertos(modelo.grade)} campos`;
+
+            btn.appendChild(mini);
+            btn.appendChild(titulo);
+            btn.appendChild(meta);
+
+            btn.addEventListener("click", () => {
+                iniciarJogo(chave);
+                fecharGaveta();
+            });
+
+            listaMiniaturasEl.appendChild(btn);
+        });
+
+        atualizarSelecaoVisualGaveta();
+    }
+
+    if (toggleGavetaBtn) {
+        toggleGavetaBtn.addEventListener("click", () => {
+            const estaFechada = gavetaTabuleiros && gavetaTabuleiros.classList.contains("fechada");
+            if (estaFechada) {
+                abrirGaveta();
+            } else {
+                fecharGaveta();
+            }
+        });
+    }
+
+    if (fecharGavetaBtn) {
+        fecharGavetaBtn.addEventListener("click", fecharGaveta);
+    }
+
+    if (backdropGaveta) {
+        backdropGaveta.addEventListener("click", fecharGaveta);
+    }
 
     function clonarGrade(grade) {
         return grade.map(linha => [...linha]);
@@ -350,37 +487,6 @@ document.addEventListener("DOMContentLoaded", () => {
         let iteracoes = 0;
         const maxIteracoes = 40000;
 
-        function avaliarSegmentosAfetados(usadosSet) {
-            const adicionados = [];
-            for (const idxSeg of segmentos) {
-                const seg = idxSeg;
-                let completo = true;
-                let texto = "";
-
-                for (const [l, c] of seg.coords) {
-                    const val = gradeGerada[l][c];
-                    if (val === null || val === undefined) {
-                        completo = false;
-                        break;
-                    }
-                    texto += String(val);
-                }
-
-                if (completo) {
-                    if (usadosSet.has(texto)) {
-                        // Desfaz o que foi adicionado nesta verificação
-                        for (const item of adicionados) {
-                            usadosSet.delete(item);
-                        }
-                        return false;
-                    }
-                    usadosSet.add(texto);
-                    adicionados.push(texto);
-                }
-            }
-            return { adicionados };
-        }
-
         function resolver(pos, usadosSet) {
             if (iteracoes++ > maxIteracoes) return false;
             if (pos === celulasLivres.length) return true;
@@ -391,7 +497,6 @@ document.addEventListener("DOMContentLoaded", () => {
             for (const dig of candidatos) {
                 gradeGerada[lin][col] = dig;
 
-                // Verifica se algum segmento já ficou completo com este dígito
                 const indicesSegs = segmentosPorCelula.get(`${lin}-${col}`) || [];
                 let conflito = false;
                 const novosValores = [];
@@ -436,7 +541,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const resolveu = resolver(0, new Set());
 
         if (!resolveu) {
-            // Fallback caso um tabuleiro seja muito restrito
             const usadosFallback = new Set();
             for (const [l, c] of celulasLivres) {
                 if (gradeGerada[l][c] === null || gradeGerada[l][c] === undefined) {
@@ -560,6 +664,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && gavetaTabuleiros && !gavetaTabuleiros.classList.contains("fechada")) {
+            fecharGaveta();
+            return;
+        }
         if (event.key === "Q" || event.key === "q") {
             sentidoFocus();
         }
@@ -569,14 +677,14 @@ document.addEventListener("DOMContentLoaded", () => {
         darkModeBtn.addEventListener("click", () => {
             const estaEscuro = document.body.classList.toggle("dark-mode");
             darkModeBtn.setAttribute("aria-pressed", String(estaEscuro));
+            renderizarGavetaMiniaturas();
         });
     }
 
     if (btnJogarNovamente) {
         btnJogarNovamente.addEventListener("click", () => {
             if (modalVitoria) modalVitoria.classList.add("oculto");
-            const escolhido = seletorTabuleiro ? seletorTabuleiro.value : "classico";
-            iniciarJogo(escolhido);
+            iniciarJogo(tabuleiroAtual);
         });
     }
 
@@ -584,8 +692,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const venceu = listaCamposDireita.length > 0 && listaCamposDireita.every(c => c.disabled);
         if (!venceu) return;
 
-        const chaveAtual = seletorTabuleiro ? seletorTabuleiro.value : "classico";
-        const nomeTabuleiro = TABULEIROS[chaveAtual]?.nome || "Numerix";
+        const nomeTabuleiro = TABULEIROS[tabuleiroAtual]?.nome || "Numerix";
 
         if (textoVitoria) {
             textoVitoria.textContent = `Você completou o tabuleiro ${nomeTabuleiro} com sucesso!`;
@@ -675,7 +782,9 @@ document.addEventListener("DOMContentLoaded", () => {
             modalVitoria.classList.add("oculto");
         }
 
-        const modelo = TABULEIROS[chaveTabuleiro] || TABULEIROS.classico;
+        tabuleiroAtual = TABULEIROS[chaveTabuleiro] ? chaveTabuleiro : "classico";
+        const modelo = TABULEIROS[tabuleiroAtual];
+        atualizarSelecaoVisualGaveta();
 
         tabuleiroOriginal = gerarDigitosSemRepeticao(modelo.grade);
         tabuleiroJogo = clonarGrade(modelo.grade);
@@ -910,25 +1019,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnTabuleiroAleatorio) {
         btnTabuleiroAleatorio.addEventListener("click", function () {
             const chavesTabuleiros = Object.keys(TABULEIROS);
-            const chaveAtual = seletorTabuleiro ? seletorTabuleiro.value : null;
-            const opcoesDisponiveis = chavesTabuleiros.filter(chave => chave !== chaveAtual);
+            const opcoesDisponiveis = chavesTabuleiros.filter(chave => chave !== tabuleiroAtual);
             const listaSorteio = opcoesDisponiveis.length > 0 ? opcoesDisponiveis : chavesTabuleiros;
             const tabuleiroSorteado = listaSorteio[Math.floor(Math.random() * listaSorteio.length)];
-
-            if (seletorTabuleiro) {
-                seletorTabuleiro.value = tabuleiroSorteado;
-            }
 
             iniciarJogo(tabuleiroSorteado);
         });
     }
 
-    if (seletorTabuleiro) {
-        seletorTabuleiro.addEventListener("change", () => {
-            iniciarJogo(seletorTabuleiro.value);
-        });
-        iniciarJogo(seletorTabuleiro.value);
-    } else {
-        iniciarJogo("classico");
-    }
+    renderizarGavetaMiniaturas();
+    iniciarJogo(tabuleiroAtual);
 });
