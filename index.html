@@ -12,36 +12,41 @@
 </head>
 
 <body>
-    <button type="button" id="dark-mode-btn"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    <button type="button" id="dark-mode-btn" aria-label="Alternar tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
+
+    <div id="backdrop-gaveta" class="oculto" aria-hidden="true"></div>
+
+    <aside id="gaveta-tabuleiros" class="fechada" aria-label="Seleção de tabuleiros" aria-hidden="true">
+        <div class="gaveta-topo">
+            <div>
+                <h2>Tabuleiros</h2>
+                <p>Escolha um layout para jogar</p>
+            </div>
+            <button type="button" id="fechar-gaveta-btn" aria-label="Fechar barra de tabuleiros">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="lista-miniaturas-tabuleiros" role="listbox" aria-label="Lista de tabuleiros"></div>
+    </aside>
 
     <header id="topo">
         <h1>Numerix</h1>
         <p>Preencha o tabuleiro usando os números disponíveis ao lado</p>
 
         <div id="controles-tabuleiro">
-            <label for="seletor-tabuleiro">Tabuleiro:</label>
-            <select id="seletor-tabuleiro">
-                <option value="classico">Clássico (13×13 — 126 campos)</option>
-                <option value="compacto">Compacto (9×9 — 60 campos)</option>
-                <option value="ampulheta">Ampulheta (11×11 — 86 campos)</option>
-                <option value="fortaleza">Fortaleza (15×15 — 168 campos)</option>
-                <option value="grade4x4">Mini Grade (4×4 — 16 campos)</option>
-                <option value="cruz">Cruz (7×7 — 25 campos)</option>
-                <option value="escada">Escada (8×8 — 34 campos)</option>
-                <option value="labirinto">Labirinto (10×10 — 62 campos)</option>
-                <option value="diamante">Diamante (12×12 — 88 campos)</option>
-                <option value="catedral">Catedral (14×14 — 132 campos)</option>
-                <option value="torre">Torre (20x10 - 132 campos)</option>
-                <option value="coracao">Coração (7x7 - 26 campos)</option>
-                <option value="estrela">Estrela (15x17 - 136 campos)</option>
-                <option value="espadas">Espadas (11x11 - 62 campos)</option>
-            </select>
-            <button type="button" id="sorteia-tabuleiro-btn"><i class="fa-solid fa-dice"></i></button>
+            <button type="button" id="toggle-gaveta-btn" aria-expanded="false" aria-controls="gaveta-tabuleiros">
+                <i class="fa-solid fa-layer-group"></i>
+                <span id="label-tabuleiro-atual">Clássico (13×13)</span>
+                <i class="fa-solid fa-chevron-right icone-seta"></i>
+            </button>
+            <button type="button" id="sorteia-tabuleiro-btn" title="Sortear tabuleiro" aria-label="Sortear tabuleiro">
+                <i class="fa-solid fa-dice"></i>
+            </button>
         </div>
     </header>
 
     <main id="jogo">
-       <div id="controles-foco">
+        <div id="controles-foco">
             <button type="button" id="seta-sentido" value="direita"><i class="fa-solid fa-right-long"></i></button>
             <span id="indicador-digitos" aria-live="polite">—</span>
         </div>
