@@ -242,6 +242,10 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const tabuleiroEl = document.getElementById("tabuleiro");
+    const viewportTabuleiro = document.getElementById("viewport-tabuleiro");
+    const controlesTabuleiro = document.getElementById("controles-tabuleiro");
+    const controlesFoco = document.getElementById("controles-foco");
+    const jogoEl = document.getElementById("jogo");
     const gavetaTabuleiros = document.getElementById("gaveta-tabuleiros");
     const backdropGaveta = document.getElementById("backdrop-gaveta");
     const toggleGavetaBtn = document.getElementById("toggle-gaveta-btn");
@@ -255,6 +259,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnJogarNovamente = document.getElementById("btn-jogar-novamente");
     const btnTabuleiroAleatorio = document.getElementById("sorteia-tabuleiro-btn");
     const indicadorDigitos = document.getElementById("indicador-digitos");
+    const zoomInBtn = document.getElementById("zoom-in-btn");
+    const zoomOutBtn = document.getElementById("zoom-out-btn");
+    const zoomResetBtn = document.getElementById("zoom-reset-btn");
 
     let tabuleiroAtual = "classico";
     let tabuleiroOriginal = [];
@@ -263,6 +270,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let listaCamposDireita = [];
     let listaCamposBaixo = [];
     let ultimoCampoFocado = null;
+
+    let zoomTabuleiro = 1;
+    let distanciaPinchInicial = null;
+    let zoomPinchInicial = 1;
 
     function abrirGaveta() {
         if (!gavetaTabuleiros) return;
@@ -395,6 +406,95 @@ document.addEventListener("DOMContentLoaded", () => {
     if (backdropGaveta) {
         backdropGaveta.addEventListener("click", fecharGaveta);
     }
+
+    function centralizarElementosNoTabuleiro(elementos) {
+        if (!viewportTabuleiro || !Array.isArray(elementos) || elementos.length === 0) return;
+        if (window.innerWidth > 768) return;
+
+        const primeiro = elementos[0];
+        const ultimo = elementos[elementos.length - 1];
+        const vRect = viewportTabuleiro.getBoundingClientRect();
+        const r1 = primeiro.getBoundingClientRect();
+        const r2 = ultimo.getBoundingClientRect();
+
+        const centroAlvoX = ((r1.left + r2.right) / 2) - vRect.left + viewportTabuleiro.scrollLeft;
+        const centroAlvoY = ((r1.top + r2.bottom) / 2) - vRect.top + viewportTabuleiro.scrollTop;
+
+        viewportTabuleiro.scrollTo({
+            left: Math.max(0, centroAlvoX - viewportTabuleiro.clientWidth / 2),
+            top: Math.max(0, centroAlvoY - viewportTabuleiro.clientHeight / 2),
+            behavior: "smooth"
+        });
+    }
+
+    function aplicarZoomTabuleiro(novoZoom, ancorarCampo = ultimoCampoFocado) {
+        if (!tabuleiroEl) return;
+        zoomTabuleiro = Math.max(0.65, Math.min(2.2, Number(novoZoom.toFixed(2))));
+        tabuleiroEl.style.setProperty("--zoom", String(zoomTabuleiro));
+        if (zoomResetBtn) {
+            zoomResetBtn.textContent = `${Math.round(zoomTabuleiro * 100)}%`;
+        }
+        if (ancorarCampo) {
+            requestAnimationFrame(() => centralizarElementosNoTabuleiro([ancorarCampo]));
+        }
+    }
+
+    if (zoomInBtn) {
+        zoomInBtn.addEventListener("click", () => aplicarZoomTabuleiro(zoomTabuleiro + 0.2));
+    }
+
+    if (zoomOutBtn) {
+        zoomOutBtn.addEventListener("click", () => aplicarZoomTabuleiro(zoomTabuleiro - 0.2));
+    }
+
+    if (zoomResetBtn) {
+        zoomResetBtn.addEventListener("click", () => aplicarZoomTabuleiro(1));
+    }
+
+    if (viewportTabuleiro) {
+        viewportTabuleiro.addEventListener("touchstart", (event) => {
+            if (event.touches.length === 2) {
+                const dx = event.touches[0].clientX - event.touches[1].clientX;
+                const dy = event.touches[0].clientY - event.touches[1].clientY;
+                distanciaPinchInicial = Math.hypot(dx, dy);
+                zoomPinchInicial = zoomTabuleiro;
+            }
+        }, { passive: true });
+
+        viewportTabuleiro.addEventListener("touchmove", (event) => {
+            if (event.touches.length === 2 && distanciaPinchInicial) {
+                event.preventDefault();
+                const dx = event.touches[0].clientX - event.touches[1].clientX;
+                const dy = event.touches[0].clientY - event.touches[1].clientY;
+                const distAtual = Math.hypot(dx, dy);
+                aplicarZoomTabuleiro(zoomPinchInicial * (distAtual / distanciaPinchInicial), ultimoCampoFocado);
+            }
+        }, { passive: false });
+
+        viewportTabuleiro.addEventListener("touchend", () => {
+            distanciaPinchInicial = null;
+        });
+    }
+
+    function sincronizarBarraMobile() {
+        if (!controlesTabuleiro || !setaSentido || !indicadorDigitos || !toggleGavetaBtn || !btnTabuleiroAleatorio) {
+            return;
+        }
+
+        if (window.innerWidth <= 768) {
+            if (setaSentido.parentElement !== controlesTabuleiro) {
+                controlesTabuleiro.prepend(indicadorDigitos);
+                controlesTabuleiro.prepend(setaSentido);
+            }
+        } else if (controlesFoco && setaSentido.parentElement !== controlesFoco) {
+            controlesFoco.append(setaSentido, indicadorDigitos);
+            if (jogoEl && !jogoEl.contains(controlesFoco)) {
+                jogoEl.prepend(controlesFoco);
+            }
+        }
+    }
+
+    window.addEventListener("resize", sincronizarBarraMobile);
 
     function clonarGrade(grade) {
         return grade.map(linha => [...linha]);
@@ -633,6 +733,8 @@ document.addEventListener("DOMContentLoaded", () => {
         elementos.forEach((el) => {
             el.classList.add("campo-destacado");
         });
+
+        centralizarElementosNoTabuleiro(elementos);
 
         if (indicadorDigitos) {
             if (seq && Array.isArray(seq.index) && seq.index.length > 0) {
@@ -1007,6 +1109,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 focarNaDirecao(linhaCampo, colunaCampo, delta[0], delta[1]);
             });
         });
+
+        sincronizarBarraMobile();
 
         const primeiroLivre = listaCamposDireita.find(c => !c.disabled);
         if (primeiroLivre) {
