@@ -238,7 +238,74 @@ document.addEventListener("DOMContentLoaded", () => {
                 ["X", "X", "X", "X", null, null, null, "X", "X", "X", "X"],
                 ["X", "X", "X", null, null, "X", null, null, "X", "X", "X"]
             ]
+        },
+
+                rammstein: {
+            nome: "Rammstein (11×11)",
+            grade: [
+                ["X", "X", null, null, null, "X", null, null, null, "X", "X"],
+                ["X", "X", null, "X", "X", "X", "X", "X", null, "X", "X"],
+                [null, null, null, "X", "X", "X", "X", "X", null, null, null],
+                [null, "X", "X", "X", "X", null, "X", "X", "X", "X", null],
+                [null, "X", "X", "X", null, null, "X", "X", "X", "X", null],
+                ["X", "X", "X", null, null, "X", "X", "X", "X", "X", "X"],
+                [null, "X", "X", "X", null, null, "X", "X", "X", "X", null],
+                [null, "X", "X", "X", "X", null, "X", "X", "X", "X", null],
+                [null, null, null, "X", "X", "X", "X", "X", null, null, null],
+                ["X", "X", null, "X", "X", "X", "X", "X", null, "X", "X"],
+                ["X", "X", null, null, null, "X", null, null, null, "X", "X"]
+            ]
+        },
+
+        flor: {
+            nome: "Flor (11×13)",
+            grade: [
+                ["X", "X", "X", "X", "X", null, null, "X", "X", "X", "X", "X", "X"],
+                ["X", "X", "X", "X", null, "X", "X", null, "X", "X", "X", "X", "X"],
+                ["X", "X", "X", "X", null, "X", "X", null, "X", "X", "X", "X", "X"],
+                ["X", "X", "X", "X", "X", null, null, "X", "X", "X", "X", "X", "X"],
+                [null, null, null, "X", "X", "X", null, "X", "X", "X", "X", "X", "X"],
+                [null, "X", null, "X", "X", null, "X", "X", "X", "X", "X", "X", "X"],
+                ["X", "X", "X", "X", null, "X", "X", null, "X", "X", "X", "X", "X"],
+                ["X", "X", "X", "X", null, "X", "X", "X", null, "X", "X", "X", "X"],
+                ["X", "X", "X", "X", null, "X", "X", "X", "X", "X", null, "X", "X"],
+                ["X", "X", "X", "X", null, "X", "X", "X", "X", null, null, null, null],
+                ["X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X", "X"]
+            ]
+        },
+
+        sifrao: {
+            nome: "Cifrão (9×11)",
+            grade: [
+                ["X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X"],
+                ["X", "X", null, null, null, null, null, null, "X", "X", "X"],
+                ["X", "X", null, "X", "X", null, "X", "X", "X", "X", "X"],
+                ["X", "X", null, "X", "X", null, "X", "X", "X", "X", "X"],
+                ["X", "X", null, null, null, null, null, null, "X", "X", "X"],
+                ["X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X"],
+                ["X", "X", "X", "X", "X", null, null, null, null, "X", "X"],
+                ["X", "X", "X", "X", "X", null, "X", "X", null, "X", "X"],
+                ["X", "X", null, null, null, null, null, null, null, "X", "X"]
+            ]
+        },
+
+        floco_neve: {
+            nome: "Floco de Neve (11×11)",
+            grade: [
+                ["X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X"],
+                ["X", "X", null, "X", null, "X", null, "X", null, "X", "X"],
+                [null, null, null, "X", null, "X", null, "X", null, null, null],
+                ["X", "X", null, "X", null, "X", null, "X", null, "X", "X"],
+                ["X", null, "X", null, null, null, null, null, "X", null, "X"],
+                [null, null, "X", "X", null, "X", null, "X", "X", null, null],
+                ["X", null, "X", null, null, null, null, null, "X", null, "X"],
+                ["X", "X", null, "X", null, "X", null, "X", null, "X", "X"],
+                [null, null, null, "X", null, "X", null, "X", null, null, null],
+                ["X", "X", null, "X", null, "X", null, "X", null, "X", "X"],
+                ["X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X"]
+            ]
         }
+
     };
 
     const tabuleiroEl = document.getElementById("tabuleiro");
