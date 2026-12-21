@@ -241,70 +241,81 @@ document.addEventListener("DOMContentLoaded", () => {
         },
 
                 rammstein: {
-            nome: "Rammstein (13×13)",
+            nome: "Rammstein (17×17)",
             grade: [
-                ["X", "X", "X", null, null, null, "X", null, null, null, "X", "X", "X"],
-                ["X", "X", "X", null, "X", "X", "X", "X", "X", null, "X", "X", "X"],
-                ["X", "X", "X", "X", "X", "X", "X", "X", "X", "X", "X", "X", "X"],
-                [null, null, null, null, null, null, null, "X", "X", null, null,  null, null],
-                [null, "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", null],
-                [null, "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", null],
-                ["X", "X", "X", null, "X", "X", null, "X", "X", "X", "X", "X", "X"],
-                [null, "X", "X", null, null, "X", null, "X", "X", "X", "X", "X", null],
-                [null, "X", "X", null, "X", null, null, "X", "X", "X", "X", "X", null],
-                [null,  null, null, null, "X", "X", null, "X", "X", null, null, null, null],
-                ["X","X",  "X", null, "X", "X", "X", "X", "X", null, "X", "X", "X"],
-                ["X", "X", "X", null, "X", "X", "X", "X", "X", null, "X", "X", "X"],
-                ["X", "X", "X", null, null, null, "X", null, null, null, "X", "X", "X"]
+                ["X", "X", "X", "X", null, null, null, null, "X", null, null, null, null, "X", "X", "X", "X"],
+                ["X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X"],
+                ["X", "X", "X", "X", null, "X", "X", "X", "X", "X",  "X", "X", null, "X", "X", "X", "X"],
+                ["X", "X", "X", "X", "X", "X", "X", "X", "X",  "X", "X", "X", "X", "X", "X", "X", "X"],
+                [null, null, null, null, null,  null, null, null, null, "X", "X", "X", null, null, null, null, null],
+                [null, "X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X", null],
+                [null, "X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X", null],
+                [null, "X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X", null],
+                ["X", "X", "X", "X", null, "X", "X", "X", null, null, "X", "X", "X", "X", "X", "X", "X"],
+                [null, "X", "X", "X", null, null, "X", "X", "X", null, "X", "X", "X", "X", "X", "X", null],
+                [null, "X", "X", "X", null, null, null, "X", "X", null, null, "X", "X", "X", "X", "X", null],
+               [null, "X", "X", "X", null, "X", null, null, "X", "X", null, "X", "X", "X", "X", "X", null],
+                [null, null, null, null, null,  "X", "X", null, null, null, null, "X", null, null, null, null, null],
+                ["X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X"],
+               ["X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X"],
+                ["X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X"],
+                ["X", "X", "X", "X", null, null, null, null, "X", null, null, null, null, "X", "X", "X", "X"],
             ]
         },
 
         flor: {
-            nome: "Flor (11×13)",
+            nome: "Flor (14×9)",
             grade: [
-                ["X", "X", "X", "X", "X", null, null, "X", "X", "X", "X", "X", "X"],
-                ["X", "X", "X", "X", null, "X", "X", null, "X", "X", "X", "X", "X"],
-                ["X", "X", "X", "X", null, "X", "X", null, "X", "X", "X", "X", "X"],
-                ["X", "X", "X", "X", "X", null, null, "X", "X", "X", "X", "X", "X"],
-                [null, null, null, "X", "X", "X", null, "X", "X", "X", "X", "X", "X"],
-                [null, "X", null, "X", "X", null, "X", "X", "X", "X", "X", "X", "X"],
-                ["X", "X", "X", "X", null, "X", "X", null, "X", "X", "X", "X", "X"],
-                ["X", "X", "X", "X", null, "X", "X", "X", null, "X", "X", "X", "X"],
-                ["X", "X", "X", "X", null, "X", "X", "X", "X", "X", null, "X", "X"],
-                ["X", "X", "X", "X", null, "X", "X", "X", "X", null, null, null, null],
-                ["X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X", "X"]
+                ["X", "X", "X", "X", null, null, null, "X", "X"],
+                ["X", "X", "X", null, null, "X", null, null, "X"],
+                ["X", "X", "X", null, "X", "X", "X", null, "X"],
+                ["X", "X", "X", null, null, "X", null, null, "X"],
+                ["X", "X", "X", "X", null, null, null, "X", "X"],
+                [null, null, "X", "X", "X", null, "X", "X", "X"],
+                [null, "X",null, "X", null, null, "X", "X", "X"],
+                ["X", null, null, "X", null, "X", null, null, "X"],
+                ["X", "X", "X", null, null, "X", null, "X", null],
+                ["X", "X", "X", null, "X", "X", "X", null, null],
+                ["X", "X", "X", null, "X", "X", "X", "X", "X"],
+                ["X", "X", null, null, "X", "X", "X", "X", "X"],
+                ["X", "X", , null, "X", "X", "X", "X", "X", "X"],
+                ["X", "X", null, "X", "X", "X", "X", "X", "X"]
             ]
         },
 
         sifrao: {
             nome: "Cifrão (9×11)",
             grade: [
-                ["X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X"],
-                ["X", "X", null, null, null, null, null, null, "X", "X", "X"],
-                ["X", "X", null, "X", "X", null, "X", "X", "X", "X", "X"],
-                ["X", "X", null, "X", "X", null, "X", "X", "X", "X", "X"],
-                ["X", "X", null, null, null, null, null, null, "X", "X", "X"],
-                ["X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X"],
-                ["X", "X", "X", "X", "X", null, null, null, null, "X", "X"],
-                ["X", "X", "X", "X", "X", null, "X", "X", null, "X", "X"],
-                ["X", "X", null, null, null, null, null, null, null, "X", "X"]
+                [ "X", "X", "X", "X", null, "X", "X", "X", "X"],
+                ["X", "X", null, null, null, null, null, "X", "X"],
+                ["X", "X", null, "X", null, "X", "X", "X", "X"],
+                ["X", "X", null, "X",  null, "X", "X", "X", "X"],
+                ["X", "X", null, null, null, null, null, "X", "X"],
+                ["X", "X", "X", "X",  null, "X", null, "X", "X"],
+                ["X", "X", "X", "X",  null, "X",  null, "X", "X"],
+                ["X", "X", null, null, null, null, null, "X", "X"],
+                [ "X", "X", "X", "X", null, "X", "X", "X", "X"]
             ]
         },
 
         floco_neve: {
-            nome: "Floco de Neve (11×11)",
+            nome: "Floco de Neve (15×15)",
             grade: [
-                ["X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X"],
-                ["X", "X", null, "X", null, "X", null, "X", null, "X", "X"],
-                [null, null, null, "X", null, "X", null, "X", null, null, null],
-                ["X", "X", null, "X", null, "X", null, "X", null, "X", "X"],
-                ["X", null, "X", null, null, null, null, null, "X", null, "X"],
-                [null, null, "X", "X", null, "X", null, "X", "X", null, null],
-                ["X", null, "X", null, null, null, null, null, "X", null, "X"],
-                ["X", "X", null, "X", null, "X", null, "X", null, "X", "X"],
-                [null, null, null, "X", null, "X", null, "X", null, null, null],
-                ["X", "X", null, "X", null, "X", null, "X", null, "X", "X"],
-                ["X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X"]
+                ["X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X",],
+                ["X", "X", "X", null, "X", "X", null, null, null, "X", "X", null, "X", "X", "X"],
+                ["X", "X", "X", null, "X", "X", null, "X", null, "X", "X", null, "X", "X", "X"],
+                ["X", null, null, null, null, null, "X", null, "X", null, null, null, null, null, "X"],
+                ["X", "X", "X", null, "X", "X", "X", null, "X", "X", "X", null, "X", "X", "X"],
+                ["X", "X", "X", null, null, null, "X", null, "X", null, null, null, "X", "X", "X"],
+                ["X", null, null, "X", "X", null, null, null, null, null, "X", "X", null, null, "X"],
+                [null, null, "X", null, null, "X", null, "X", null, "X", null, null, "X", null, null],
+                ["X", null, null, "X", "X", null, null, null, null, null, "X", "X", null, null, "X"],
+                ["X", "X", "X", null, null, null, "X", null, "X", null, null, null, "X", "X", "X"],
+                ["X", "X", "X", null, "X", "X", "X", null, "X", "X", "X", null, "X", "X", "X"],
+                ["X", null, null, null, null, null, "X", null, "X", null, null, null, null, null, "X"],
+                ["X", "X", "X", null, "X", "X", null, "X", null, "X", "X", null, "X", "X", "X"],
+                ["X", "X", "X", null, "X", "X", null, null, null, "X", "X", null, "X", "X", "X"],
+                ["X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X"]
             ]
         }
 
