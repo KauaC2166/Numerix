@@ -241,11 +241,11 @@ document.addEventListener("DOMContentLoaded", () => {
         },
 
                 rammstein: {
-            nome: "Rammstein (11×11)",
+            nome: "Rammstein (13×13)",
             grade: [
                 ["X", "X", "X", null, null, null, "X", null, null, null, "X", "X", "X"],
                 ["X", "X", "X", null, "X", "X", "X", "X", "X", null, "X", "X", "X"],
-                ["X", "X", "X", "X", "X", "X", "X", "X", null, "X", "X"],
+                ["X", "X", "X", "X", "X", "X", "X", "X", "X", "X", "X", "X", "X"],
                 [null, null, null, null, "X", "X", "X", "X", "X", null, null,  null, null],
                 [null, "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", null],
                 [null, "X", "X", "X", "X", null, null, "X", "X", "X", "X", "X", null],
