@@ -47,11 +47,24 @@
 
     <main id="jogo">
         <div id="controles-foco">
-            <button type="button" id="seta-sentido" value="direita"><i class="fa-solid fa-right-long"></i></button>
+            <button type="button" id="seta-sentido" value="direita" aria-label="Alternar sentido"><i class="fa-solid fa-right-long"></i></button>
             <span id="indicador-digitos" aria-live="polite">—</span>
         </div>
 
-        <div id="tabuleiro"></div>
+        <section id="area-tabuleiro" aria-label="Área do tabuleiro">
+            <div id="controles-zoom-mobile">
+                <button type="button" id="zoom-out-btn" aria-label="Diminuir zoom do tabuleiro">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </button>
+                <button type="button" id="zoom-reset-btn" aria-label="Resetar zoom do tabuleiro">100%</button>
+                <button type="button" id="zoom-in-btn" aria-label="Aumentar zoom do tabuleiro">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
+            </div>
+            <div id="viewport-tabuleiro">
+                <div id="tabuleiro"></div>
+            </div>
+        </section>
 
         <aside id="painel-numeros">
             <h2>Números</h2>
