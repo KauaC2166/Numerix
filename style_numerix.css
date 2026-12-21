@@ -165,7 +165,6 @@ body {
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
 }
 
-/* Miniaturas em silhueta via canvas */
 .miniatura-canvas {
     width: 84px;
     height: 84px;
@@ -253,7 +252,6 @@ body {
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-/* Botão de sortear tabuleiro */
 #sorteia-tabuleiro-btn {
     width: 38px;
     height: 38px;
@@ -276,22 +274,11 @@ body {
     color: #1d4ed8;
 }
 
-#sorteia-tabuleiro-btn:hover i {
-    transform: rotate(15deg);
-    transition: transform 0.15s ease;
-}
-
 #sorteia-tabuleiro-btn:active {
     transform: scale(0.94);
 }
 
-#sorteia-tabuleiro-btn:focus-visible {
-    outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
-}
-
-/* Área principal: direção + tabuleiro + painel lateral */
+/* Área principal */
 #jogo {
     display: flex;
     flex-wrap: wrap;
@@ -302,7 +289,6 @@ body {
     max-width: 1140px;
 }
 
-/* Coluna lateral esquerda: direção do foco + contador de dígitos */
 #controles-foco {
     display: flex;
     flex-direction: column;
@@ -333,19 +319,10 @@ body {
     border-color: #3b82f6;
 }
 
-#seta-sentido:active {
-    transform: scale(0.95);
-}
-
 #seta-sentido[value="baixo"] {
     background-color: #2563eb;
     border-color: #2563eb;
     color: #ffffff;
-}
-
-#seta-sentido[value="baixo"]:hover {
-    background-color: #1d4ed8;
-    border-color: #1d4ed8;
 }
 
 #indicador-digitos {
@@ -360,31 +337,50 @@ body {
     text-align: center;
     line-height: 1.25;
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-/* Tabuleiro */
-#tabuleiro {
-    display: grid;
-    grid-template-columns: repeat(var(--colunas, 13), 38px);
-    gap: 3px;
-    background-color: #cbd5e1;
-    padding: 12px;
-    border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+/* Área do tabuleiro + zoom */
+#area-tabuleiro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
     position: sticky;
     top: 20px;
 }
 
+#controles-zoom-mobile {
+    display: none;
+}
+
+#viewport-tabuleiro {
+    max-width: 100%;
+    overflow: auto;
+    border-radius: 14px;
+    -webkit-overflow-scrolling: touch;
+}
+
+#tabuleiro {
+    --zoom: 1;
+    display: grid;
+    grid-template-columns: repeat(var(--colunas, 13), calc(38px * var(--zoom)));
+    gap: calc(3px * var(--zoom));
+    background-color: #cbd5e1;
+    padding: calc(12px * var(--zoom));
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    width: max-content;
+}
+
 .campo {
-    width: 38px;
-    height: 38px;
+    width: calc(38px * var(--zoom));
+    height: calc(38px * var(--zoom));
     background-color: #ffffff;
     border: 1.5px solid #94a3b8;
-    border-radius: 6px;
+    border-radius: calc(6px * var(--zoom));
     text-align: center;
-    font-size: 1.15rem;
+    font-size: calc(1.15rem * var(--zoom));
     font-weight: 700;
     color: #0f172a;
     outline: none;
@@ -421,8 +417,8 @@ body {
 }
 
 .parede {
-    width: 38px;
-    height: 38px;
+    width: calc(38px * var(--zoom));
+    height: calc(38px * var(--zoom));
     background-color: transparent;
 }
 
@@ -436,7 +432,6 @@ body {
     border-radius: 14px;
     border: 1px solid #e2e8f0;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 #painel-numeros > h2 {
@@ -488,7 +483,7 @@ body {
     opacity: 0.75;
 }
 
-/* Card / Modal de Vitória */
+/* Modal de Vitória */
 #modal-vitoria {
     position: fixed;
     inset: 0;
@@ -499,7 +494,6 @@ body {
     justify-content: center;
     padding: 20px;
     z-index: 100;
-    animation: surgirFundo 0.2s ease;
 }
 
 #modal-vitoria.oculto {
@@ -516,7 +510,6 @@ body {
     border: 1px solid #e2e8f0;
     box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
     text-align: center;
-    animation: surgirCard 0.25s ease;
 }
 
 .icone-vitoria {
@@ -555,15 +548,6 @@ body {
     border: none;
     border-radius: 10px;
     cursor: pointer;
-    transition: background-color 0.15s ease, transform 0.1s ease;
-}
-
-#btn-jogar-novamente:hover {
-    background-color: #1d4ed8;
-}
-
-#btn-jogar-novamente:active {
-    transform: scale(0.98);
 }
 
 /* Dark mode */
@@ -576,7 +560,8 @@ body.dark-mode #dark-mode-btn,
 body.dark-mode #toggle-gaveta-btn,
 body.dark-mode #sorteia-tabuleiro-btn,
 body.dark-mode #indicador-digitos,
-body.dark-mode #seta-sentido {
+body.dark-mode #seta-sentido,
+body.dark-mode #controles-zoom-mobile button {
     background-color: #1e293b;
     color: #f8fafc;
     border-color: #475569;
@@ -585,41 +570,34 @@ body.dark-mode #seta-sentido {
 
 body.dark-mode #toggle-gaveta-btn i:first-child,
 body.dark-mode #sorteia-tabuleiro-btn,
-body.dark-mode #seta-sentido {
+body.dark-mode #seta-sentido,
+body.dark-mode #controles-zoom-mobile i {
     color: #60a5fa;
-}
-
-body.dark-mode #toggle-gaveta-btn:hover,
-body.dark-mode #sorteia-tabuleiro-btn:hover,
-body.dark-mode #seta-sentido:hover {
-    background-color: #334155;
-    border-color: #60a5fa;
 }
 
 body.dark-mode #gaveta-tabuleiros {
     background-color: #0f172a;
     border-right-color: #334155;
-    box-shadow: 16px 0 40px rgba(0, 0, 0, 0.55);
 }
 
-body.dark-mode .gaveta-topo {
-    border-bottom-color: #334155;
+body.dark-mode .gaveta-topo,
+body.dark-mode #painel-numeros > h2 {
+    border-color: #334155;
 }
 
-body.dark-mode .gaveta-topo h2 {
+body.dark-mode .gaveta-topo h2,
+body.dark-mode #topo h1,
+body.dark-mode #painel-numeros > h2,
+body.dark-mode .card-vitoria {
     color: #f8fafc;
 }
 
 body.dark-mode .gaveta-topo p,
 body.dark-mode .miniatura-meta,
-body.dark-mode #toggle-gaveta-btn .icone-seta {
+body.dark-mode #topo p,
+body.dark-mode #numeros h3,
+body.dark-mode .card-vitoria p {
     color: #94a3b8;
-}
-
-body.dark-mode #fechar-gaveta-btn {
-    background-color: #1e293b;
-    color: #e2e8f0;
-    border-color: #475569;
 }
 
 body.dark-mode .card-tabuleiro {
@@ -628,28 +606,13 @@ body.dark-mode .card-tabuleiro {
     color: #f8fafc;
 }
 
-body.dark-mode .card-tabuleiro:hover,
 body.dark-mode .card-tabuleiro.ativo {
     border-color: #60a5fa;
     background-color: #172554;
-    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
-}
-
-body.dark-mode #topo h1,
-body.dark-mode #painel-numeros > h2,
-body.dark-mode .card-vitoria {
-    color: #f8fafc;
-}
-
-body.dark-mode #topo p,
-body.dark-mode #numeros h3,
-body.dark-mode .card-vitoria p {
-    color: #94a3b8;
 }
 
 body.dark-mode #tabuleiro {
     background-color: #334155;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
 body.dark-mode .campo {
@@ -658,14 +621,9 @@ body.dark-mode .campo {
     color: #f8fafc;
 }
 
-body.dark-mode .campo:hover:not(:disabled) {
-    border-color: #60a5fa;
-}
-
 body.dark-mode .campo:focus {
     border-color: #3b82f6;
     background-color: #172554;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
 }
 
 body.dark-mode .campo:disabled {
@@ -677,23 +635,12 @@ body.dark-mode .campo:disabled {
 body.dark-mode .campo.campo-destacado {
     border-color: #60a5fa;
     box-shadow: inset 0 0 0 2px rgba(96, 165, 250, 0.5);
-    background-color: #1e293b;
-}
-
-body.dark-mode .campo.campo-destacado:disabled {
-    border-color: #4ade80;
-    box-shadow: inset 0 0 0 2px rgba(74, 222, 128, 0.55);
 }
 
 body.dark-mode #painel-numeros,
 body.dark-mode .card-vitoria {
     background-color: #1e293b;
     border-color: #334155;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-}
-
-body.dark-mode #painel-numeros > h2 {
-    border-bottom-color: #334155;
 }
 
 body.dark-mode #numeros li {
@@ -702,48 +649,15 @@ body.dark-mode #numeros li {
     border-color: #475569;
 }
 
-body.dark-mode #numeros li[style*="line-through"] {
-    background-color: #1e293b;
-    color: #64748b;
-    border-color: #334155;
-    opacity: 0.7;
-}
-
-body.dark-mode #seta-sentido[value="baixo"] {
-    background-color: #2563eb;
-    border-color: #3b82f6;
-    color: #ffffff;
-}
-
-body.dark-mode .icone-vitoria {
-    background-color: #14532d;
-    color: #4ade80;
-}
-
-@keyframes surgirFundo {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes surgirCard {
-    from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.96);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* Responsividade para tablets e celulares */
+/* Layout Mobile baseado no layout_numerix.png */
+/* Layout Mobile baseado no layout_numerix.png */
 @media (max-width: 768px) {
     body {
-        padding: 16px 10px 28px;
+        padding: 12px 0 24px;
     }
 
     #dark-mode-btn {
-        top: 12px;
+        top: 10px;
         right: 12px;
         width: 38px;
         height: 38px;
@@ -751,30 +665,77 @@ body.dark-mode .icone-vitoria {
     }
 
     #topo {
-        margin-bottom: 16px;
-        padding-right: 44px;
-        padding-left: 44px;
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 0;
+        text-align: center;
     }
 
     #topo h1 {
-        font-size: 1.55rem;
+        font-size: 1.65rem;
+        padding: 0 52px;
     }
 
     #topo p {
-        font-size: 0.84rem;
+        display: none;
     }
 
+    /* Barra única ocupando a largura total da página */
     #controles-tabuleiro {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
         width: 100%;
+        margin-top: 10px;
+        padding: 6px 10px;
+        background-color: #cbd5e1;
+        border-radius: 0;
+    }
+
+    #jogo {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 0 12px;
+    }
+
+    #controles-foco {
+        display: contents;
+    }
+
+    #seta-sentido {
+        order: 1;
+        width: 44px;
+        height: 40px;
+        border-radius: 10px;
+        flex-shrink: 0;
+    }
+
+    #indicador-digitos {
+        order: 2;
+        min-width: 42px;
+        height: 40px;
+        padding: 0 8px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.92rem;
+        flex-shrink: 0;
+    }
+
+    #indicador-digitos br {
+        display: none;
     }
 
     #toggle-gaveta-btn {
-        max-width: calc(100vw - 96px);
-        font-size: 0.86rem;
-        padding: 8px 12px;
+        order: 3;
+        flex: 1;
+        min-width: 0;
+        height: 40px;
+        padding: 0 10px;
+        font-size: 0.84rem;
+        justify-content: space-between;
     }
 
     #label-tabuleiro-atual {
@@ -783,63 +744,84 @@ body.dark-mode .icone-vitoria {
         white-space: nowrap;
     }
 
-    #jogo {
-        flex-direction: column;
-        align-items: center;
-        gap: 14px;
+    #sorteia-tabuleiro-btn {
+        order: 4;
+        width: 42px;
+        height: 40px;
+        flex-shrink: 0;
     }
 
-    #controles-foco {
-        flex-direction: row;
-        position: static;
-        justify-content: center;
-        gap: 10px;
-        width: 100%;
-    }
-
-    #indicador-digitos br {
-        display: none;
-    }
-
-    #indicador-digitos {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        padding: 0 12px;
-        font-size: 0.85rem;
-    }
-
-    #tabuleiro {
-        position: static;
-        --lado-celula: min(38px, calc((100vw - 44px - (var(--colunas, 13) - 1) * 2px) / var(--colunas, 13)));
-        grid-template-columns: repeat(var(--colunas, 13), var(--lado-celula));
-        gap: 2px;
-        padding: 8px;
-        max-width: 100%;
-    }
-
-    .campo,
-    .parede {
-        width: var(--lado-celula);
-        height: var(--lado-celula);
-        font-size: clamp(0.75rem, calc(var(--lado-celula) * 0.5), 1.1rem);
-        border-radius: 4px;
-        border-width: 1px;
-    }
-
+    /* Lista de números mais compacta e rolável */
     #painel-numeros {
+        order: 1;
         width: 100%;
         max-width: 100%;
         min-width: 0;
-        padding: 16px 14px;
+        max-height: 20vh;
+        overflow-y: auto;
+        padding: 10px 12px;
+        border-radius: 14px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #painel-numeros > h2 {
+        position: sticky;
+        top: -10px;
+        background-color: inherit;
+        z-index: 2;
+        font-size: 0.92rem;
+        margin-bottom: 8px;
+        padding-bottom: 6px;
     }
 
     #numeros li {
-        font-size: 0.88rem;
-        padding: 5px 9px;
+        font-size: 0.82rem;
+        padding: 4px 8px;
     }
 
-    .card-vitoria {
-        padding: 24px 20px;
+    /* Tabuleiro mais alto */
+    #area-tabuleiro {
+        order: 2;
+        position: static;
+        width: 100%;
+        gap: 6px;
+    }
+
+    #controles-zoom-mobile {
+        display: inline-flex;
+        align-self: flex-end;
+        gap: 6px;
+    }
+
+    #controles-zoom-mobile button {
+        height: 32px;
+        padding: 0 10px;
+        border-radius: 9px;
+        border: 1.5px solid #cbd5e1;
+        background-color: #ffffff;
+        color: #0f172a;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    #viewport-tabuleiro {
+        width: 100%;
+        max-height: 62vh;
+        min-height: 52vh;
+        background-color: #cbd5e1;
+        padding: 8px;
+        border-radius: 14px;
+    }
+
+    body.dark-mode #viewport-tabuleiro,
+    body.dark-mode #controles-tabuleiro {
+        background-color: #334155;
+    }
+
+    #tabuleiro {
+        padding: 4px;
+        border-radius: 10px;
+        box-shadow: none;
     }
 }
