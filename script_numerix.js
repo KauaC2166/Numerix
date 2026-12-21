@@ -243,17 +243,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 rammstein: {
             nome: "Rammstein (11×11)",
             grade: [
-                ["X", "X", null, null, null, "X", null, null, null, "X", "X"],
-                ["X", "X", null, "X", "X", "X", "X", "X", null, "X", "X"],
-                [null, null, null, "X", "X", "X", "X", "X", null, null, null],
-                [null, "X", "X", "X", "X", null, "X", "X", "X", "X", null],
-                [null, "X", "X", "X", null, null, "X", "X", "X", "X", null],
-                ["X", "X", "X", null, null, "X", "X", "X", "X", "X", "X"],
-                [null, "X", "X", "X", null, null, "X", "X", "X", "X", null],
-                [null, "X", "X", "X", "X", null, "X", "X", "X", "X", null],
-                [null, null, null, "X", "X", "X", "X", "X", null, null, null],
-                ["X", "X", null, "X", "X", "X", "X", "X", null, "X", "X"],
-                ["X", "X", null, null, null, "X", null, null, null, "X", "X"]
+                ["X", "X", "X", null, null, null, "X", null, null, null, "X", "X", "X"],
+                ["X", "X", "X", null, "X", "X", "X", "X", "X", null, "X", "X", "X"],
+                ["X", "X", "X", "X", "X", "X", "X", "X", null, "X", "X"],
+                [null, null, null, null, "X", "X", "X", "X", "X", null, null,  null, null],
+                [null, "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", null],
+                [null, "X", "X", "X", "X", null, null, "X", "X", "X", "X", "X", null],
+                ["X", "X", "X", "X", null, null, "X", "X", "X", "X", "X", "X", "X"],
+                [null, "X", "X", "X", "X", null, null, "X", "X", "X", "X", "X", null],
+                [null, "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", null],
+                [null,  null, null, null, "X", "X", "X", "X", "X", null, null, null, null],
+                ["X","X",  "X", null, "X", "X", "X", "X", "X", null, "X", "X", "X"],
+                ["X", "X", "X", null, "X", "X", "X", "X", "X", null, "X", "X", "X"],
+                ["X", "X", "X", null, null, null, "X", null, null, null, "X", "X", "X"]
             ]
         },
 
