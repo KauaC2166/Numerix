@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <title>Numerix</title>
     <link rel="stylesheet" href="style_numerix.css">
     <script src="script_numerix.js" defer></script>
@@ -43,6 +43,7 @@
                 <i class="fa-solid fa-dice"></i>
             </button>
         </div>
+        <p id="atalhos"><kbd>Espaço</kbd> <kbd>Shift direito</kbd> <kbd>Q</kbd> trocam o sentido<br><kbd>Setas</kbd> <kbd>WASD</kbd> movem</p>
     </header>
 
     <main id="jogo">
@@ -69,7 +70,22 @@
         <aside id="painel-numeros">
             <h2>Números</h2>
             <div id="numeros"></div>
+            <button type="button" id="ver-todos-btn" aria-expanded="false" aria-controls="numeros">Todos</button>
         </aside>
+
+        <div id="teclado-mobile" role="group" aria-label="Teclado numérico">
+                <button type="button" data-digito="1">1</button>
+                <button type="button" data-digito="2">2</button>
+                <button type="button" data-digito="3">3</button>
+                <button type="button" data-digito="4">4</button>
+                <button type="button" data-digito="5">5</button>
+                <button type="button" data-digito="6">6</button>
+                <button type="button" data-digito="7">7</button>
+                <button type="button" data-digito="8">8</button>
+                <button type="button" data-digito="9">9</button>
+                <button type="button" data-digito="0">0</button>
+                <button type="button" id="apagar-btn" aria-label="Apagar"><i class="fa-solid fa-delete-left"></i></button>
+        </div>
     </main>
 
     <div id="modal-vitoria" class="oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-vitoria">
