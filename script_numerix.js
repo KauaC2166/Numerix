@@ -317,7 +317,96 @@ document.addEventListener("DOMContentLoaded", () => {
                 ["X", "X", "X", null, "X", "X", null, null, null, "X", "X", null, "X", "X", "X"],
                 ["X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X"]
             ]
+        },
+
+        rosto: {
+            nome: "Rosto (11×11)",
+            grade: [
+                [ "X", "X", "X", null, null, null, null, null, "X", "X", "X"],
+                ["X", "X", null, null, null, null, null, null, null, "X", "X"],
+                ["X", null, null, null, null, null, null, null, null, null, "X"],
+                [null, null, null, "X",  null, null, null, "X", null, null, null],
+                [null, null, null, "X",  null, null, null, "X", null, null, null],
+                [null, null, null, null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null, null, null, null],
+                ["X", null, null, null,  "X", "X", "X", null, null, null, "X"],
+                ["X", "X", null, null,  null, null,  null, null, null, "X", "X"],
+                ["X", "X", null, null, null, null, null, null, null, "X", "X"],
+                [ "X", "X", "X", null, null, null, null, null, "X", "X", "X"]
+            ]
+        },
+
+humano: {
+            nome: "Humano (20×9)",
+            grade: [
+                [ "X", "X", "X", null, null, null, "X", "X", "X"],
+                ["X", "X", null, null, null, null, null, "X", "X"],
+                ["X", "X", null, null, null, null, null, "X", "X"],
+                ["X", "X", null, null, null, null, null, "X", "X"],
+                [ "X", "X", "X", null, null, null, "X", "X", "X"],
+                ["X", null, null, null, null, null, null, null, "X"],
+                [null, null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null, null],
+                ["X", "X",  null, null, null, null, null, "X", "X"],
+                ["X", "X",  null, null, "X", null, null, "X", "X"],
+                ["X", "X",  null, null, "X", null, null, "X", "X"],
+                ["X", "X",  null, null, "X", null, null, "X", "X"],
+                ["X", "X",  null, null, "X", null, null, "X", "X"],
+                ["X", "X",  null, null, "X", null, null, "X", "X"],
+                ["X", "X",  null, null, "X", null, null, "X", "X"]
+            ]
+        },
+
+aviao: {
+            nome: "Avião (20×15)",
+            grade: [
+                [ "X", "X", "X", "X", "X", "X", "X", null, "X", "X", "X", "X", "X", "X", "X"],
+                [ "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X"],
+              	[ "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X"],
+               	[ "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X"],
+            	[ "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X"],
+                [ "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X"],
+                [ "X", "X", "X", "X", "X", null, null, null, null, null, "X", "X", "X", "X", "X"],
+              	[ "X", "X", "X", "X", null,  null, null, null, null, null, null, "X", "X", "X", "X"],
+               	[ "X", "X", "X", null, null,  null, null, null, null, null, null, null, "X", "X", "X"],
+            	[ "X", "X", null, null, null,  null, null, null, null, null, null, null, null, "X", "X"],
+            	 [ "X",null, null, null,  null, null, null, null, null, null, null, null, null, null,"X"],
+                [ null, null, null,  null, "X", "X", null, null, null, "X", "X", null, null, null,  null],
+              	[ null, null, "X", "X", "X", "X", null, null, null, "X", "X", "X", "X",null, null],
+                [ "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X"],
+            	 [ "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X"],
+              	[ "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X"],
+               	[ "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X"],
+            	[ "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X"],
+                [ "X", "X", "X", "X", "X", "X", null, null, null, "X", "X", "X", "X", "X", "X"],
+            	[ "X", "X", "X", "X", "X", null, null, "X", null, null, "X", "X", "X", "X", "X"],
+            	 ]
+        },
+        
+judas_priest: {
+            nome: "Judas Priest (11×7)",
+            grade: [
+                [null, "X", "X", null, "X", "X", null],
+                [null, "X", "X", null, "X", "X", null],
+                [null, null, null, null, null, null, null],
+              	[ "X", null, "X", null,"X", null, "X"],
+               	[ "X", "X", null, null, null, "X", "X"],
+            	[ "X", "X", "X", null, "X", "X", "X"],
+               [ "X", "X", "X", null, "X", "X", "X"],
+               [ "X", "X", "X", null, "X", "X", "X"],
+               	[ "X", "X", "X", null, "X", "X", "X"],
+            	[ "X", "X", "X", null, "X", "X", "X"],
+            	 [ "X", "X", "X", null, "X", "X", "X"]
+                
+            	]
         }
+
 
     };
 
