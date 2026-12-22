@@ -694,91 +694,59 @@ body.dark-mode #numeros li {
     border-color: #475569;
 }
 
-/* Layout Mobile baseado no layout_numerix.png */
+/* Elementos usados só no celular */
+#teclado-mobile,
+#ver-todos-btn,
+#atalhos {
+    display: none;
+}
+
+/* Layout mobile (vertical): tela única, sem rolagem da página */
 @media (max-width: 768px) {
     body {
-        padding: 12px 0 24px;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+        padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
     }
 
-    #dark-mode-btn {
-        top: 10px;
-        right: 12px;
-        width: 38px;
-        height: 38px;
-        font-size: 1rem;
+    button {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
     }
 
+    /* Barra superior */
     #topo {
         width: 100%;
-        margin-bottom: 10px;
-        padding: 0;
-        text-align: center;
+        margin: 0;
+        padding: 8px 58px 8px 8px;
     }
 
     #topo h1 {
-        font-size: 1.65rem;
-        padding: 0 52px;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
     }
 
     #topo p {
         display: none;
     }
 
-    /* Barra única ocupando a largura total da página */
     #controles-tabuleiro {
         display: flex;
-        align-items: center;
-        gap: 6px;
         width: 100%;
-        margin-top: 10px;
-        padding: 6px 10px;
-        background-color: #cbd5e1;
-        border-radius: 0;
-    }
-
-    #jogo {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        padding: 0 12px;
-    }
-
-    #controles-foco {
-        display: contents;
-    }
-
-    #seta-sentido {
-        order: 1;
-        width: 44px;
-        height: 40px;
-        border-radius: 10px;
-        flex-shrink: 0;
-    }
-
-    #indicador-digitos {
-        order: 2;
-        min-width: 42px;
-        height: 40px;
-        padding: 0 8px;
-        border-radius: 10px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.92rem;
-        flex-shrink: 0;
-    }
-
-    #indicador-digitos br {
-        display: none;
+        margin: 0;
+        gap: 8px;
     }
 
     #toggle-gaveta-btn {
-        order: 3;
         flex: 1;
         min-width: 0;
-        height: 40px;
-        padding: 0 10px;
-        font-size: 0.84rem;
+        height: 42px;
         justify-content: space-between;
     }
 
@@ -789,83 +757,419 @@ body.dark-mode #numeros li {
     }
 
     #sorteia-tabuleiro-btn {
-        order: 4;
         width: 42px;
-        height: 40px;
+        height: 42px;
         flex-shrink: 0;
     }
 
-    /* Lista de números mais compacta e rolável */
-    #painel-numeros {
-        order: 1;
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        max-height: 20vh;
-        overflow-y: auto;
-        padding: 10px 12px;
-        border-radius: 14px;
-        -webkit-overflow-scrolling: touch;
+    #dark-mode-btn {
+        top: calc(8px + env(safe-area-inset-top, 0px));
+        right: 8px;
     }
 
-    #painel-numeros > h2 {
-        position: sticky;
-        top: -10px;
-        background-color: inherit;
-        z-index: 2;
-        font-size: 0.92rem;
-        margin-bottom: 8px;
-        padding-bottom: 6px;
+    #gaveta-tabuleiros.fechada {
+        box-shadow: none;
     }
 
-    #numeros li {
-        font-size: 0.82rem;
-        padding: 4px 8px;
+    /* Coluna do jogo: tabuleiro ocupa tudo que sobrar */
+    #jogo {
+        flex: 1;
+        min-height: 0;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 8px;
+        padding: 0 8px 8px;
     }
 
-    /* Tabuleiro mais alto */
+    #controles-foco {
+        display: none;
+    }
+
     #area-tabuleiro {
-        order: 2;
-        position: static;
+        position: relative;
+        top: 0;
+        flex: 1;
+        min-height: 0;
         width: 100%;
-        gap: 6px;
     }
 
+    #viewport-tabuleiro {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        padding: 6px 6px 46px;
+        background-color: #cbd5e1;
+        overscroll-behavior: contain;
+        touch-action: pan-x pan-y;
+    }
+
+    #tabuleiro {
+        flex-shrink: 0;
+        margin: auto; /* centraliza sem cortar quando precisa rolar */
+        padding: 4px;
+        box-shadow: none;
+    }
+
+    .campo {
+        padding: 0;
+        font-size: calc(22px * var(--zoom));
+        caret-color: transparent;
+        touch-action: manipulation;
+    }
+
+    /* Zoom flutuante no canto do tabuleiro */
     #controles-zoom-mobile {
-        display: inline-flex;
-        align-self: flex-end;
-        gap: 6px;
+        display: flex;
+        position: absolute;
+        right: 6px;
+        bottom: 6px;
+        gap: 4px;
+        z-index: 5;
+        opacity: 0.92;
     }
 
     #controles-zoom-mobile button {
-        height: 32px;
-        padding: 0 10px;
+        min-width: 34px;
+        height: 34px;
+        padding: 0 8px;
         border-radius: 9px;
         border: 1.5px solid #cbd5e1;
         background-color: #ffffff;
         color: #0f172a;
-        font-size: 0.8rem;
+        font-size: 0.75rem;
         font-weight: 700;
-        cursor: pointer;
     }
 
-    #viewport-tabuleiro {
+    /* Faixa de números do tamanho selecionado */
+    #painel-numeros {
+        flex: 0 0 auto;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px;
         width: 100%;
-        max-height: 62vh;
-        min-height: 52vh;
-        background-color: #cbd5e1;
-        padding: 8px;
-        border-radius: 14px;
+        max-width: none;
+        min-width: 0;
+        padding: 6px;
+        border-radius: 12px;
     }
 
-    body.dark-mode #viewport-tabuleiro,
-    body.dark-mode #controles-tabuleiro {
+    #painel-numeros > h2 {
+        display: none;
+    }
+
+    #indicador-digitos {
+        min-width: 42px;
+        padding: 3px 4px;
+        box-shadow: none;
+    }
+
+    #numeros {
+        height: 38px;
+        min-width: 0;
+    }
+
+    #numeros h3,
+    #numeros ul {
+        display: none;
+    }
+
+    #numeros ul.comp-ativo {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 6px;
+        height: 100%;
+        align-items: center;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    #numeros li {
+        flex-shrink: 0;
+        font-size: 0.95rem;
+        padding: 6px 9px;
+    }
+
+    #numeros li[style*="line-through"] {
+        order: 1; /* usados vão para o fim */
+    }
+
+    #ver-todos-btn {
+        display: block;
+        height: 38px;
+        padding: 0 12px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #2563eb;
+        background: transparent;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 9px;
+    }
+
+    /* Lista completa, aberta por cima do jogo */
+    #painel-numeros.expandido {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        max-height: 70dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        grid-template-columns: 1fr auto;
+        align-content: start;
+        padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+        border-radius: 18px 18px 0 0;
+        box-shadow: 0 -12px 32px rgba(15, 23, 42, 0.3);
+    }
+
+    #painel-numeros.expandido > h2 {
+        display: block;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    #painel-numeros.expandido #indicador-digitos {
+        display: none;
+    }
+
+    #painel-numeros.expandido #numeros {
+        grid-column: 1 / -1;
+        height: auto;
+    }
+
+    #painel-numeros.expandido #numeros h3 {
+        display: block;
+        margin: 12px 0 8px;
+    }
+
+    #painel-numeros.expandido #numeros ul {
+        display: flex;
+        flex-wrap: wrap;
+        height: auto;
+        overflow: visible;
+    }
+
+    /* Teclado numérico próprio */
+    #teclado-mobile {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 6px;
+        flex: 0 0 auto;
+    }
+
+    #teclado-mobile button {
+        width: 100%;
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #0f172a;
+        background-color: #ffffff;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 10px;
+    }
+
+    #teclado-mobile button:active {
+        background-color: #bfdbfe;
+    }
+
+    #teclado-mobile #seta-sentido {
+        grid-column: 6;
+        grid-row: 1;
+        color: #2563eb;
+    }
+
+    #teclado-mobile #seta-sentido[value="baixo"] {
+        background-color: #2563eb;
+        border-color: #2563eb;
+        color: #ffffff;
+    }
+
+    #teclado-mobile #apagar-btn {
+        grid-column: 6;
+        grid-row: 2;
+    }
+
+    body.dark-mode #viewport-tabuleiro {
         background-color: #334155;
     }
 
+    body.dark-mode #teclado-mobile button {
+        background-color: #1e293b;
+        border-color: #475569;
+        color: #f8fafc;
+    }
+
+    body.dark-mode #teclado-mobile button:active,
+    body.dark-mode #teclado-mobile #seta-sentido[value="baixo"] {
+        background-color: #2563eb;
+    }
+
+    body.dark-mode #ver-todos-btn {
+        color: #60a5fa;
+        border-color: #475569;
+    }
+}
+
+/* Celulares baixos: teclas menores para sobrar tabuleiro */
+@media (max-width: 768px) and (max-height: 640px) {
+    #teclado-mobile button {
+        height: 40px;
+    }
+}
+
+/* Layout desktop: uma tela só, com o tabuleiro ajustado à janela */
+@media (min-width: 769px) {
+    body {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+        padding: 16px 24px 20px;
+        gap: 16px;
+    }
+
+    #topo {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        column-gap: 20px;
+        width: 100%;
+        max-width: 1400px;
+        margin: 0;
+        padding-right: 58px; /* espaço do botão de tema */
+        text-align: left;
+    }
+
+    #topo h1 {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 1.7rem;
+    }
+
+    #topo p:not(#atalhos) {
+        grid-column: 1;
+        grid-row: 2;
+        font-size: 0.85rem;
+    }
+
+    #controles-tabuleiro {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        margin: 0;
+    }
+
+    #atalhos {
+        display: block;
+        grid-column: 3;
+        grid-row: 1 / 3;
+        justify-self: end;
+        margin: 0;
+        font-size: 0.8rem;
+        line-height: 2;
+        text-align: right;
+    }
+
+    #atalhos kbd {
+        font-family: inherit;
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 2px 6px;
+        border: 1px solid #cbd5e1;
+        border-bottom-width: 2px;
+        border-radius: 5px;
+    }
+
+    #dark-mode-btn {
+        top: 18px;
+    }
+
+    #jogo {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) minmax(260px, 420px);
+        grid-template-rows: minmax(0, 1fr);
+        align-items: stretch;
+        flex: 1;
+        min-height: 0;
+        max-width: 1400px;
+    }
+
+    #controles-foco,
+    #area-tabuleiro {
+        position: static;
+        align-self: start;
+    }
+
+    #area-tabuleiro {
+        align-self: stretch;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    #viewport-tabuleiro {
+        display: flex;
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+    }
+
     #tabuleiro {
-        padding: 4px;
-        border-radius: 10px;
+        flex-shrink: 0;
+        margin: auto;
+        box-shadow: none;
+    }
+
+    #painel-numeros {
+        min-width: 0;
+        max-width: none;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 0 20px 20px;
+        scrollbar-width: thin;
+    }
+
+    #painel-numeros > h2 {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        margin: 0 0 12px;
+        padding: 16px 0 10px;
+        background-color: #ffffff;
+    }
+
+    body.dark-mode #painel-numeros > h2 {
+        background-color: #1e293b;
+    }
+
+    #numeros h3.comp-ativo {
+        color: #2563eb;
+    }
+
+    body.dark-mode #numeros h3.comp-ativo {
+        color: #60a5fa;
+    }
+
+    #numeros ul.comp-ativo li:not([style*="line-through"]) {
+        border-color: #3b82f6;
+        background-color: #eff6ff;
+    }
+
+    body.dark-mode #numeros ul.comp-ativo li:not([style*="line-through"]) {
+        background-color: #172554;
+    }
+
+    body.dark-mode #atalhos kbd {
+        border-color: #475569;
+    }
+}
+
+@media (min-width: 769px) {
+    #gaveta-tabuleiros.fechada {
         box-shadow: none;
     }
 }
