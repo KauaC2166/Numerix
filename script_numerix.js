@@ -444,6 +444,10 @@ judas_priest: {
     let distanciaPinchInicial = null;
     let zoomPinchInicial = 1;
 
+    const tecladoMobile = document.getElementById("teclado-mobile");
+    const painelNumeros = document.getElementById("painel-numeros");
+    const verTodosBtn = document.getElementById("ver-todos-btn");
+
     function abrirGaveta() {
         if (!gavetaTabuleiros) return;
         gavetaTabuleiros.classList.remove("fechada");
@@ -580,11 +584,16 @@ judas_priest: {
         if (!viewportTabuleiro || !Array.isArray(elementos) || elementos.length === 0) return;
         if (window.innerWidth > 768) return;
 
-        const primeiro = elementos[0];
-        const ultimo = elementos[elementos.length - 1];
+        let primeiro = elementos[0];
+        let ultimo = elementos[elementos.length - 1];
         const vRect = viewportTabuleiro.getBoundingClientRect();
-        const r1 = primeiro.getBoundingClientRect();
-        const r2 = ultimo.getBoundingClientRect();
+        let r1 = primeiro.getBoundingClientRect();
+        let r2 = ultimo.getBoundingClientRect();
+
+        const naoCabe = r2.right - r1.left > vRect.width || r2.bottom - r1.top > vRect.height;
+        if (naoCabe && elementos.includes(ultimoCampoFocado)) {
+            r1 = r2 = ultimoCampoFocado.getBoundingClientRect();
+        }
 
         const centroAlvoX = ((r1.left + r2.right) / 2) - vRect.left + viewportTabuleiro.scrollLeft;
         const centroAlvoY = ((r1.top + r2.bottom) / 2) - vRect.top + viewportTabuleiro.scrollTop;
@@ -598,7 +607,7 @@ judas_priest: {
 
     function aplicarZoomTabuleiro(novoZoom, ancorarCampo = ultimoCampoFocado) {
         if (!tabuleiroEl) return;
-        zoomTabuleiro = Math.max(0.65, Math.min(2.2, Number(novoZoom.toFixed(2))));
+        zoomTabuleiro = Math.max(ehMobile() ? 0.4 : 0.55, Math.min(2.2, Number(novoZoom.toFixed(2))));
         tabuleiroEl.style.setProperty("--zoom", String(zoomTabuleiro));
         if (zoomResetBtn) {
             zoomResetBtn.textContent = `${Math.round(zoomTabuleiro * 100)}%`;
@@ -617,7 +626,13 @@ judas_priest: {
     }
 
     if (zoomResetBtn) {
-        zoomResetBtn.addEventListener("click", () => aplicarZoomTabuleiro(1));
+        zoomResetBtn.addEventListener("click", () => {
+            if (ehMobile()) {
+                ajustarZoom(true);
+            } else {
+                ajustarZoom();
+            }
+        });
     }
 
     if (viewportTabuleiro) {
@@ -645,25 +660,119 @@ judas_priest: {
         });
     }
 
+    function ehMobile() {
+        return window.innerWidth <= 768;
+    }
+
+    // Calcula o zoom que faz o tabuleiro caber na área disponível.
+    // Sem "inteiro", o celular mantém um tamanho mínimo de casa que ainda dá para tocar.
+    function ajustarZoom(inteiro = false) {
+        if (!viewportTabuleiro || !tabuleiroOriginal.length) return;
+
+        const linhas = tabuleiroOriginal.length;
+        const colunas = tabuleiroOriginal[0].length;
+        const largura = viewportTabuleiro.clientWidth;
+        const altura = viewportTabuleiro.clientHeight;
+        const mobile = ehMobile();
+
+        // No desktop o padding do tabuleiro acompanha o zoom; no celular é fixo
+        const zoomLargura = mobile ? (largura - 20) / (colunas * 41 - 3) : largura / (colunas * 41 + 21);
+        const zoomAltura = mobile ? (altura - 60) / (linhas * 41 - 3) : altura / (linhas * 41 + 21);
+        const cabe = Math.floor(Math.min(zoomLargura, zoomAltura) * 100) / 100;
+
+        const minimo = mobile ? (inteiro ? 0.4 : 0.62) : 0.55;
+        aplicarZoomTabuleiro(Math.min(mobile ? 1.2 : 1.45, Math.max(minimo, cabe)));
+    }
+
     function sincronizarBarraMobile() {
-        if (!controlesTabuleiro || !setaSentido || !indicadorDigitos || !toggleGavetaBtn || !btnTabuleiroAleatorio) {
+        if (!tecladoMobile || !painelNumeros || !setaSentido || !indicadorDigitos || !controlesFoco) {
             return;
         }
 
-        if (window.innerWidth <= 768) {
-            if (setaSentido.parentElement !== controlesTabuleiro) {
-                controlesTabuleiro.prepend(indicadorDigitos);
-                controlesTabuleiro.prepend(setaSentido);
-            }
-        } else if (controlesFoco && setaSentido.parentElement !== controlesFoco) {
+        const mobile = ehMobile();
+
+        if (mobile && setaSentido.parentElement !== tecladoMobile) {
+            tecladoMobile.append(setaSentido);
+            painelNumeros.prepend(indicadorDigitos);
+        } else if (!mobile && setaSentido.parentElement !== controlesFoco) {
             controlesFoco.append(setaSentido, indicadorDigitos);
-            if (jogoEl && !jogoEl.contains(controlesFoco)) {
-                jogoEl.prepend(controlesFoco);
-            }
+            alternarListaCompleta(false);
         }
+
+        // No celular o teclado do jogo substitui o teclado do sistema
+        document.querySelectorAll(".campo").forEach((campo) => {
+            campo.inputMode = mobile ? "none" : "numeric";
+        });
     }
 
-    window.addEventListener("resize", sincronizarBarraMobile);
+    function alternarListaCompleta(abrir) {
+        if (!painelNumeros || !verTodosBtn) return;
+        painelNumeros.classList.toggle("expandido", abrir);
+        verTodosBtn.setAttribute("aria-expanded", String(abrir));
+        verTodosBtn.textContent = abrir ? "Fechar" : "Todos";
+    }
+
+    // Marca o grupo de números com o tamanho da sequência selecionada
+    function marcarGrupoAtivo(comprimento) {
+        const lista = document.getElementById("numeros");
+        if (!lista) return;
+        lista.querySelectorAll("[data-comp]").forEach((el) => {
+            const ativo = Number(el.dataset.comp) === comprimento;
+            if (ativo && el.tagName === "UL" && !el.classList.contains("comp-ativo")) {
+                el.scrollLeft = 0;
+            }
+            const mudou = ativo && !el.classList.contains("comp-ativo");
+            el.classList.toggle("comp-ativo", ativo);
+
+            if (mudou && el.tagName === "H3" && !ehMobile() && painelNumeros) {
+                const topo = el.getBoundingClientRect().top - painelNumeros.getBoundingClientRect().top;
+                painelNumeros.scrollBy({ top: topo - 60, behavior: "smooth" });
+            }
+        });
+    }
+
+    let larguraAnterior = window.innerWidth;
+
+    window.addEventListener("resize", () => {
+        sincronizarBarraMobile();
+        // A barra do navegador muda só a altura; reajusta apenas se a largura mudar
+        if (!ehMobile() || window.innerWidth !== larguraAnterior) {
+            larguraAnterior = window.innerWidth;
+            ajustarZoom();
+        }
+    });
+
+    if (verTodosBtn) {
+        verTodosBtn.addEventListener("click", () => {
+            alternarListaCompleta(!painelNumeros.classList.contains("expandido"));
+        });
+    }
+
+    if (tecladoMobile) {
+        // Impede que o toque no teclado tire o foco da casa selecionada
+        tecladoMobile.addEventListener("pointerdown", (event) => event.preventDefault());
+        tecladoMobile.addEventListener("mousedown", (event) => event.preventDefault());
+
+        tecladoMobile.addEventListener("click", (event) => {
+            const botao = event.target.closest("button");
+            const campo = ultimoCampoFocado;
+            if (!botao || !campo) return;
+
+            if (botao.dataset.digito !== undefined) {
+                if (campo.disabled) return;
+                campo.value = botao.dataset.digito;
+                campo.dispatchEvent(new Event("input"));
+            } else if (botao.id === "apagar-btn") {
+                if (!campo.disabled && campo.value !== "") {
+                    campo.value = "";
+                    campo.dispatchEvent(new Event("input"));
+                    campo.focus();
+                } else {
+                    campo.dispatchEvent(new KeyboardEvent("keydown", { key: "Backspace", cancelable: true }));
+                }
+            }
+        });
+    }
 
     function clonarGrade(grade) {
         return grade.map(linha => [...linha]);
@@ -911,6 +1020,7 @@ judas_priest: {
                 const rotuloSentido = seq.sent === "coluna" ? "Col" : "Lin";
                 indicadorDigitos.innerHTML = `${qtd}<br>díg.`;
                 indicadorDigitos.title = `${qtd} dígitos (${rotuloSentido})`;
+                marcarGrupoAtivo(qtd);
             } else {
                 indicadorDigitos.textContent = "—";
                 indicadorDigitos.title = "";
@@ -939,9 +1049,17 @@ judas_priest: {
             fecharGaveta();
             return;
         }
-        if (event.key === "Q" || event.key === "q") {
-            sentidoFocus();
-        }
+
+        const espaco = event.code === "Space";
+        if (!espaco && event.code !== "ShiftRight" && event.key.toLowerCase() !== "q") return;
+
+        // Com a gaveta ou o modal abertos, Espaço continua acionando os botões
+        const gavetaAberta = gavetaTabuleiros && !gavetaTabuleiros.classList.contains("fechada");
+        const modalAberto = modalVitoria && !modalVitoria.classList.contains("oculto");
+        if (gavetaAberta || modalAberto) return;
+
+        if (espaco) event.preventDefault(); // evita rolar a página ou clicar no botão focado
+        if (!event.repeat) sentidoFocus();
     });
 
     if (darkModeBtn) {
@@ -1010,8 +1128,10 @@ judas_priest: {
         comprimentosOrdenados.forEach(comp => {
             const titulo = document.createElement("h3");
             titulo.textContent = `${comp} dígitos`;
+            titulo.dataset.comp = comp;
 
             const ul = document.createElement("ul");
+            ul.dataset.comp = comp;
 
             const numsOrdenados = gruposPorComp[comp].sort(
                 (a, b) => Number(a) - Number(b)
@@ -1084,6 +1204,14 @@ judas_priest: {
                     input.name = `c-${i}-${j}`;
                     input.id = `c-${i}-${j}`;
                     input.className = "campo";
+                    // Tocar de novo na casa selecionada troca o sentido (celular)
+                    let jaSelecionada = false;
+                    input.addEventListener("pointerdown", () => {
+                        jaSelecionada = document.activeElement === input;
+                    });
+                    input.addEventListener("click", () => {
+                        if (jaSelecionada && ehMobile()) sentidoFocus();
+                    });
                     tabuleiroEl.appendChild(input);
                 }
             }
@@ -1279,7 +1407,9 @@ judas_priest: {
             });
         });
 
+        alternarListaCompleta(false);
         sincronizarBarraMobile();
+        ajustarZoom();
 
         const primeiroLivre = listaCamposDireita.find(c => !c.disabled);
         if (primeiroLivre) {
